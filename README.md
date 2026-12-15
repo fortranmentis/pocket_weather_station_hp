@@ -7,7 +7,7 @@ The bilingual product website for **Pocket Weather Station / 기상대**, publis
 - Privacy policy: [English](https://fortranmentis.github.io/pocket_weather_station_hp/privacy/) · [한국어](https://fortranmentis.github.io/pocket_weather_station_hp/ko/privacy/)
 - Support: [English](https://fortranmentis.github.io/pocket_weather_station_hp/support/) · [한국어](https://fortranmentis.github.io/pocket_weather_station_hp/ko/support/)
 
-An Apple-inspired presentation with large typography, open space, a muted LCD-green palette, and actual app screenshots. Includes the three-view app tour, LCD display, pressure-flow map, widgets and device integration, forecast explanation, a filtered 14-screen gallery with keyboard-accessible magnification, data handling, and FAQs, plus privacy policy and support pages for the App Store listing. This is an independent project, without Apple affiliation.
+An Apple-inspired presentation with large typography, open space, a muted LCD-green palette, and actual app screenshots. Includes the three-view app tour, LCD display, pressure-flow map, widgets and device integration, forecast explanation, a grid of smaller features, a filtered 14-screen gallery with keyboard-accessible magnification, data handling, and FAQs, plus privacy policy and support pages for the App Store listing. This is an independent project, without Apple affiliation.
 
 ## Develop
 
@@ -30,8 +30,8 @@ GitHub Pages source: **main branch → / (root)**. `.nojekyll` preserves the pla
 
 ## Content and imagery
 
-Copy was checked against the app README and project settings at app revision `cfc10680f52db7566c1e9a20aca38054d79b8761` (2026-11-03). Source project version: `0.1.0`. The site announces an upcoming App Store launch, as requested by the project owner, without a release date or a live download link. It does not imply current store availability or measured forecast improvements.
+Copy was checked against the app README, changelog, and source at app revision `e8ae7d499bdf9f100aed4a905abcf8f852e35bfc` (2026-12-15). Source project version: `0.1.0`. The site announces an upcoming App Store launch, as requested by the project owner, without a release date or a live download link. It does not imply current store availability or measured forecast improvements.
 
-The 14 supplied English screenshots have full-resolution JPEGs and 600-pixel variants; their labels and example values are preserved. Korean page copy is localized, while the screenshots remain in English. The app icon comes from the current app asset catalog. Website images are copies; native app assets and original screenshots were not modified.
+The 14 English screenshots were captured on 2026-12-15 from app revision `e8ae7d4` in the iOS Simulator (iPhone 18 Pro, 1206×2622, en_US locale with metric units, location Seattle), using the app's simulator-only fixtures (simulated storm history, approaching front, engine scores, iPad reference station, Watch pressure); the radar, map, forecasts and nearby stations are live data from that moment. Each has a full-resolution JPEG and a 600-pixel-wide variant. `assets/social-preview.jpg` (1200×630) combines the Home and Chart screens. Korean page copy is localized, while the screenshots remain in English. The app icon comes from the current app asset catalog. Website images are copies; native app assets were not modified.
 
 Forecast weights are default blend inputs, not accuracy measurements. Flow/arrival estimates are heuristic. Temperature and humidity are provider values. Optional iCloud sharing is on by default and can transmit rounded location and pressure summaries; detailed local records are not a claim that no data leaves the device. Refer to current app documentation for implementation details and service requirements.

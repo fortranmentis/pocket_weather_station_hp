@@ -2,7 +2,7 @@
   "en": {
     "name": "Pocket Weather Station",
     "title": "Pocket Weather Station — Barometer and Rain Outlook for iPhone",
-    "description": "Measure air pressure with your iPhone or iPad barometer, check the chance of rain, and follow altitude outdoors. LCD widgets and Apple Watch included.",
+    "description": "Measure air pressure with your iPhone or iPad barometer, check the chance of rain on a 24-hour timeline, and follow altitude outdoors. Widgets, Apple Watch, and more.",
     "skip": "Skip to content",
     "nav": [
       "Overview",
@@ -45,15 +45,15 @@
         "label": "Everyday",
         "tag": "TODAY’S WEATHER",
         "title": "Need an umbrella\ntoday?",
-        "body": "See the chance of rain over the next 3, 6, 12, and 24 hours, with current pressure, temperature, and humidity on the same screen.",
+        "body": "A 24-hour timeline at the top of Home lays out rain, fronts, and sudden pressure changes. Check the chance of rain over the next 3, 6, 12, and 24 hours, with current pressure, temperature, and humidity.",
         "points": [
           [
-            "See why",
-            "Open the rationale to see which observations and forecasts the outlook used."
+            "See why, and how sure",
+            "See which observations and forecasts the outlook used, and a confidence level (high, medium, or low) with a one-line reason when sources disagree or data is old."
           ],
           [
             "A heads-up before you leave",
-            "Get alerts when pressure drops quickly or before you head out. Minute-by-minute rain alerts are available only where Apple Weather supports them."
+            "Get alerts when pressure drops quickly, before you head out, or when a front comes within a distance you choose. Minute-by-minute rain alerts are available only where Apple Weather supports them."
           ]
         ],
         "image": "01-home",
@@ -64,8 +64,8 @@
         "id": "outdoor",
         "label": "Outdoor",
         "tag": "HIKING AND OUTDOORS",
-        "title": "Heading uphill?\nUse the altimeter.",
-        "body": "Take your station beyond the doorstep. Track barometric altitude, follow an altitude profile, and record your ascent and descent.",
+        "title": "Heading uphill?\nCheck the summit.",
+        "body": "Compare rain, temperature, and gusts at the trailhead, ridge, and summit, timed to when you expect to arrive. On the way, the barometer tracks your altitude and total ascent and descent.",
         "points": [
           [
             "A reference you can adjust",
@@ -73,7 +73,11 @@
           ],
           [
             "A little mountain awareness",
-            "Review changing pressure and mountain-weather signals alongside your session. Check official forecasts and local conditions before heading out."
+            "Review changing pressure and mountain-weather signals alongside your session, and get a briefing the evening before a hike."
+          ],
+          [
+            "Check the route before you go",
+            "Import a GPX or KML route to see temperature, rain, and gusts at each point, adjusted for elevation and timed to when you expect to get there. Check official forecasts and local conditions before heading out."
           ]
         ],
         "image": "05-outdoor",
@@ -89,11 +93,11 @@
         "points": [
           [
             "Keep a personal record",
-            "Log symptoms and explore recent pressure patterns. Optional Health integration supports headache reading and writing."
+            "Log symptoms and compare them with recent pressure changes. If you choose, import headache records and sleep time from the Health app, or save headaches there."
           ],
           [
-            "A gentle pressure reminder",
-            "Set reminders for large pressure swings. These records help you explore patterns; they do not establish medical causation or provide a diagnosis."
+            "Find your pattern",
+            "As records build up, the app looks at whether your symptoms follow falling, rising, or low pressure, and says so when it is too early to tell. It does not establish medical causation or provide a diagnosis."
           ]
         ],
         "image": "07-health",
@@ -110,10 +114,10 @@
       "A full-screen station display for your desk"
     ],
     "lcdLink": "Look at the LCD screen",
-    "lcdNote": "Station display shown on iPhone. iPad also supports a fixed-station setup; local recording requires a supported barometer.",
+    "lcdNote": "Station display shown on iPhone. An iPad with a barometer can also serve as a fixed station.",
     "flowEyebrow": "NEARBY PRESSURE",
     "flowTitle": "Pressure around you,\non a map.",
-    "flowBody": "Readings from nearby airports and your own devices, together on one map. See where pressure is rising or falling, and where a big change started.",
+    "flowBody": "Readings from nearby airports, weather stations, and your own devices on one map, with isobars, fronts, and radar. See where pressure is rising or falling, from nearby out to 2,000 km.",
     "flowPoints": [
       [
         "Rising and falling pressure",
@@ -122,6 +126,10 @@
       [
         "Where the change is heading",
         "When enough stations show a usable signal, the app estimates direction, speed, and arrival time."
+      ],
+      [
+        "Replay, then look ahead",
+        "Replay the last few hours, then continue into up to 12 hours of model charts and up to 2 hours of estimated radar movement. The forecast part is marked separately."
       ],
       [
         "Arrival times are estimates",
@@ -136,19 +144,19 @@
       {
         "tag": "HOME SCREEN",
         "title": "A tiny station\non your Home Screen.",
-        "body": "Choose an LCD barometer or a rain-outlook widget. Pressure, trend, and available weather context stay together.",
+        "body": "Choose an LCD barometer, a rain outlook with hourly bars, or a nearby pressure map with radar. Large widgets and StandBy are supported too.",
         "image": "13-widgets"
       },
       {
         "tag": "LOCK SCREEN",
         "title": "A barometer\non your Lock Screen.",
-        "body": "A recording barometer Live Activity keeps the LCD view close. Updates depend on iOS and app execution.",
+        "body": "While recording, the barometer stays on your Lock Screen. When rain or a front is on the way, a Live Activity counts down to it. Updates depend on iOS.",
         "image": "14-lock-screen"
       },
       {
         "tag": "CONNECTED DEVICES",
         "title": "All your devices’ readings\nin one place.",
-        "body": "Compare same-account iCloud stations. A paired Apple Watch displays summaries and can provide auxiliary pressure readings.",
+        "body": "Compare stations on the same iCloud account. On Apple Watch, turn the Digital Crown through now, rain, and what’s coming next. A Mac menu bar app is also in the works.",
         "image": "11-connected-devices"
       }
     ],
@@ -175,7 +183,7 @@
     "weightNote": "Default weights when all three inputs are available. The blend changes when data is missing. Percentages describe the blend, not forecast accuracy.",
     "compareTag": "PREDICTIONS VS. OUTCOMES",
     "compareTitle": "See whether\nthe forecast was right.",
-    "compareBody": "The app saves predictions from several methods at the same moment, then checks them against what actually happened. Compare the standard method with two wind-aware methods in scores and charts.",
+    "compareBody": "The app saves predictions from 15 methods at the same moment, then checks them against what actually happened. See which method has worked best where you are, in scores and charts, and choose the one to show.",
     "compareNote": "Screens show illustrative data. Comparison scores are examples and do not demonstrate real-world forecast improvement.",
     "compareLink": "Look at the comparison",
     "galleryEyebrow": "SCREEN BY SCREEN",
@@ -191,7 +199,7 @@
     "previous": "Previous screens",
     "next": "Next screens",
     "openImage": "Enlarge screenshot",
-    "galleryNote": "Screenshots show the English interface and illustrative values. The app supports English and Korean. Website language does not change the supplied screenshots.",
+    "galleryNote": "Screenshots show the English interface and illustrative values. The app supports English, Korean, and Japanese.",
     "screenCount": "{n} screens",
     "close": "Close screenshot",
     "previousImage": "Previous screenshot",
@@ -202,15 +210,15 @@
     "privacyCards": [
       [
         "Records stay on your device",
-        "Detailed observations and symptom records are stored on your device. Export observation and diagnostic records as a ZIP whenever you want to look at them."
+        "Observations, symptoms, saved places, and hikes are stored on your device. Export a diagnostic ZIP or a backup file whenever you want."
       ],
       [
         "Sharing between devices uses iCloud",
-        "Sharing between your own devices is on by default. It stores a device name, an approximate location, and five-minute pressure summaries in your private iCloud storage. Deleting data in the app does not remove these iCloud records; delete them from iCloud storage settings."
+        "Sharing between your own devices is on by default. It stores a device name, an approximate location, and pressure summaries in your private iCloud storage. Remove them anytime with Delete My iCloud Data in Settings."
       ],
       [
         "Permissions match features",
-        "Motion and location access are used to record and correct pressure. Health access is optional. To fetch weather and elevation, the app sends an approximate location to those services."
+        "Motion and location access are used to record and correct pressure. Health access is optional. To fetch weather, maps, and radar, the app sends an approximate location to those services."
       ]
     ],
     "privacyLink": "Read the privacy policy",
@@ -218,7 +226,7 @@
     "faqs": [
       [
         "Which devices can I use?",
-        "The app targets iPhone and iPad on iOS/iPadOS 17 or later, with an optional Apple Watch companion on watchOS 10 or later. Local pressure measurement requires a supported built-in barometer. The Watch complements the phone; it is not a standalone forecast engine."
+        "The app supports iPhone and iPad on iOS/iPadOS 17 or later, with an optional Apple Watch app on watchOS 10 or later. Measuring pressure requires a built-in barometer. The Watch works alongside your iPhone; it does not calculate forecasts on its own. The app is available in English, Korean, and Japanese."
       ],
       [
         "Does my phone measure temperature and humidity?",
@@ -235,6 +243,10 @@
       [
         "Are background updates and alerts continuous?",
         "iOS controls background execution, widget refreshes, and Live Activities. Permissions, power settings, available data, and region affect updates and alerts. Continuous sensor collection and exact delivery times are not guaranteed."
+      ],
+      [
+        "Can I see it on a Mac?",
+        "A menu bar app for macOS 14 or later is in the works. It reads summaries without location that your iPhone or iPad shares through the same iCloud account, and shows pressure and its trend in the menu bar."
       ],
       [
         "Where can I get the app?",
@@ -255,37 +267,45 @@
     "privacyPage": {
       "title": "Privacy Policy",
       "description": "How Pocket Weather Station handles pressure records, location, iCloud sharing, and Health data.",
-      "updated": "Last updated: November 3, 2026",
+      "updated": "Last updated: December 15, 2026",
       "intro": "Pocket Weather Station has no accounts, no advertising, and no analytics or tracking tools. The developer does not run a server for the app and does not receive your records. This policy explains where your data is stored and what is sent to other services so the app can work.",
       "sections": [
         [
           "Stored on your device",
           [
-            "Pressure, altitude, observations, calibrations, predictions, and symptom records are stored on your device.",
-            "Current automatic retention: raw pressure samples for about 48 hours, minute observations, calibrations, and predictions for 365 days, event logs for 90 days, and raw Apple Watch readings for 30 days.",
-            "To delete these records, choose Settings → Delete all data in the app, or delete the app."
+            "Pressure, altitude, observations, calibrations, predictions, symptom records, weather bookmarks and notes, saved places, imported routes, and hike sessions are stored on your device.",
+            "Current automatic retention: raw pressure samples for about 48 hours, minute observations, calibrations, and predictions for 365 days, diagnostic event logs for 90 days, and raw Apple Watch readings for 30 days. Bookmarks, symptoms, and hikes are kept until you delete them.",
+            "Settings → Delete all data removes recorded observations and also tries to delete this device’s iCloud records. Bookmarks and symptoms are deleted one by one in their lists. Deleting the app removes everything stored on the device."
           ]
         ],
         [
           "Sharing between your devices (iCloud)",
           [
-            "Use with other devices is on by default. When it is on, the app stores a device name (“iPhone” or “iPad” unless you change it), a location rounded to about 100 m, and five-minute pressure summaries in your private iCloud database. Only devices signed in to the same Apple Account can read it. The developer cannot access it.",
-            "Turning the setting off stops new uploads. Delete all data in the app does not delete records already in iCloud. The app removes its own older pressure summaries on a best-effort basis, but the device record has no automatic expiry.",
-            "To remove the app’s iCloud records, go to iPhone Settings → [your name] → iCloud → Manage Account Storage, select Pocket Weather Station if it is listed, and delete its data. Apple’s iCloud terms and privacy policy apply to data stored in iCloud."
+            "Use with other devices is on by default. When it is on, the app stores a random device ID, a device name (“iPhone” or “iPad” unless you change it), a location rounded to about 100 m, and five-minute pressure summaries in your private iCloud database. Only devices signed in to the same Apple Account can read it. The developer cannot access it.",
+            "For the Mac menu bar app, each device also stores a summary without location: sea-level pressure, three-hour trend, storm level, headline, rain chances, 48-hour averages, and the weather timeline. If you turn on SYNOP Relay on a reference station, public weather observations are also saved to your private database for your other devices.",
+            "Each device deletes its own summaries from iCloud after 7 days. Turning the setting off stops new uploads. Settings → Other devices (iCloud) → Delete My iCloud Data turns sharing off and deletes this device’s record and its recent summaries. You can also delete the app’s data in iPhone Settings → [your name] → iCloud → Manage Account Storage. Apple’s iCloud terms and privacy policy apply to data stored in iCloud."
           ]
         ],
         [
-          "Weather, elevation, and station services",
+          "Weather, map, and observation services",
           [
-            "To fetch forecasts, history, elevation, and nearby station reports, the app sends location information to these services: Apple WeatherKit, Open-Meteo (forecast, historical weather, and elevation), and the NOAA Aviation Weather Center (airport reports).",
-            "Forecast and history requests use coordinates rounded to two decimal places (about 1 km). Airport report requests send a surrounding area. Elevation requests use points on a grid of about 100 m around you.",
-            "Like any internet request, these services also receive your IP address. Their own privacy policies apply. Symptom records and raw sensor histories are never sent to them."
+            "To fetch forecasts, history, and elevation, the app sends coordinates rounded to two decimal places (about 1 km) to Apple WeatherKit, Open-Meteo, and MET Norway. Elevation requests use points on a grid of about 100 m around you.",
+            "Radar images come from RainViewer, using an approximate location for the map area. Maps, place search, and widget background maps use Apple Maps; place names you type are sent to Apple to suggest matches.",
+            "Nearby observations come from public weather networks, including the NOAA Aviation Weather Center, national weather services, and buoy networks. Requests send a surrounding area, or no location at all when the whole data set is downloaded.",
+            "If you turn on MOS trial model comparison, the app also requests past forecast runs from Open-Meteo for your rounded coordinates.",
+            "Like any internet request, these services also receive your IP address. Their own privacy policies apply. Symptom records, Health data, and raw sensor histories are never sent to them."
+          ]
+        ],
+        [
+          "On-device briefing",
+          [
+            "On iOS 26 or later, weather briefings are generated on your device with Apple Intelligence. No text is sent to a server for this."
           ]
         ],
         [
           "Health",
           [
-            "Health access is optional. If you allow it, the app can read and save headache records. Other symptoms stay in the app.",
+            "Health access is optional. If you allow it, the app can read and save headache records and, if you turn it on, read sleep time. Other symptoms stay in the app.",
             "Health data is not used for advertising, is not shared with third parties, and is not sent to weather services."
           ]
         ],
@@ -294,19 +314,19 @@
           [
             "Motion & Fitness: reads the barometer and detects movement, so pressure changes from walking or elevators can be separated from weather.",
             "Location: finds local forecasts, nearby stations, and altitude references, and corrects pressure readings. If you choose Always, it also keeps pressure recording running in the background.",
-            "Notifications: pressure, rain, and departure alerts you turn on."
+            "Notifications: pressure, rain, front, and departure alerts you turn on."
           ]
         ],
         [
           "Widgets, Apple Watch, and Live Activities",
           [
-            "Widgets, the Apple Watch app, and Live Activities use data shared on your devices. Symptom entries made on Apple Watch are sent to your iPhone. Live Activities do not use a push server."
+            "Widgets, the Apple Watch app, and Live Activities use data shared on your devices. The nearby pressure widget caches a map image centered on coordinates rounded to two decimal places. Symptom entries and bookmarks made on Apple Watch are sent to your iPhone. Live Activities do not use a push server."
           ]
         ],
         [
-          "Exports",
+          "Exports and backups",
           [
-            "ZIP exports you create can include observation locations, timestamps, and event details. You choose where to save or share them."
+            "Diagnostic ZIP exports can include observation locations, timestamps, and event details. Backup files (.pwsbackup) include observations, predictions, symptoms, bookmarks, and hikes, and are not encrypted by the app. You choose where to save or share them, so store them with care."
           ]
         ],
         [
@@ -328,7 +348,7 @@
         [
           "Requirements",
           [
-            "iPhone or iPad with iOS/iPadOS 17 or later. Measuring pressure requires a device with a built-in barometer. The Apple Watch app requires watchOS 10 or later and a paired iPhone."
+            "iPhone or iPad with iOS/iPadOS 17 or later. Measuring pressure requires a device with a built-in barometer. The Apple Watch app requires watchOS 10 or later and a paired iPhone. On-device briefings require iOS 26 or later and Apple Intelligence."
           ]
         ],
         [
@@ -350,6 +370,12 @@
           ]
         ],
         [
+          "The weather briefing doesn’t appear",
+          [
+            "Briefings need iOS 26 or later and an Apple Intelligence model for the app’s language. Check availability in Settings → About → On-Device Briefing. The forecast and tables still appear without it."
+          ]
+        ],
+        [
           "Recording, widgets, or alerts stop updating",
           [
             "iOS controls background activity, widget refreshes, and Live Activities. Low Power Mode, permissions, and battery settings affect them. For a desk station, keep Station display open and connect power."
@@ -362,18 +388,52 @@
           ]
         ],
         [
+          "Moving to a new device",
+          [
+            "Choose Settings → Backup and restore → Create backup file, then use Restore from backup on the new device. Restoring merges records and skips duplicates. The backup file is not encrypted, so store it with care."
+          ]
+        ],
+        [
           "Deleting your data",
           [
-            "Choose Settings → Delete all data in the app. Records already shared through iCloud are deleted separately from iPhone Settings → [your name] → iCloud → Manage Account Storage. See the Privacy Policy for details."
+            "Choose Settings → Delete all data in the app. To remove what this device shared through iCloud, choose Settings → Other devices (iCloud) → Delete My iCloud Data. See the Privacy Policy for details."
           ]
         ]
       ]
-    }
+    },
+    "moreEyebrow": "AND THERE’S MORE",
+    "moreTitle": "Small features.\nEveryday help.",
+    "moreFeatures": [
+      [
+        "Saved places",
+        "Save up to five places by name or pick another device on your iCloud account, then see its timeline and rain outlook."
+      ],
+      [
+        "Conditional alerts",
+        "Get notified when a front comes within range, when rain meets the rain–snow line, or the evening before a hike."
+      ],
+      [
+        "Situation board",
+        "Pressure, fronts, radar, and a 24-hour graph on one full screen, on iPad or an external display."
+      ],
+      [
+        "On-device briefing",
+        "A short, plain-language weather summary from Apple Intelligence on iOS 26 or later, generated on the device."
+      ],
+      [
+        "Weather almanac",
+        "A year of your lowest and highest pressure, biggest changes, and monthly hit rate, ready to share as an image."
+      ],
+      [
+        "Backup and restore",
+        "Move observations, predictions, symptoms, and hikes to a new device with a single backup file."
+      ]
+    ]
   },
   "ko": {
     "name": "기상대",
     "title": "기상대 (Pocket Weather Station) — iPhone 기압계·강수 전망 앱",
-    "description": "내 손안의 작은 기상대. iPhone과 iPad로 기압을 재고, 비가 올 가능성과 고도 변화를 살펴보세요. LCD 위젯과 Apple Watch 연동도 지원합니다.",
+    "description": "내 손안의 작은 기상대. iPhone과 iPad로 기압을 재고, 24시간 타임라인에서 비 소식을, 산에서는 고도를 확인하세요. 위젯과 Apple Watch도 지원합니다.",
     "skip": "본문으로 건너뛰기",
     "nav": [
       "앱 소개",
@@ -416,15 +476,15 @@
         "label": "일상",
         "tag": "오늘의 날씨",
         "title": "오늘 우산\n챙길까요?",
-        "body": "앞으로 3·6·12·24시간 안에 비가 올 가능성을 확인하세요. 현재 기압과 기온, 습도도 한 화면에서 볼 수 있습니다.",
+        "body": "홈 맨 위의 24시간 타임라인에서 비와 전선, 기압 급변이 언제쯤인지 한눈에 보세요. 앞으로 3·6·12·24시간 안에 비가 올 가능성과 현재 기압, 기온, 습도도 한 화면에서 확인할 수 있습니다.",
         "points": [
           [
-            "예측한 이유까지 한눈에",
-            "어떤 관측 자료와 예보를 참고했는지, 예측 근거에서 확인할 수 있습니다."
+            "예측한 이유와 확신 정도까지",
+            "어떤 관측 자료와 예보를 참고했는지 보여주고, 자료끼리 엇갈리거나 예보가 오래되면 확신 단계(높음·보통·낮음)와 이유를 한 줄로 알려줍니다."
           ],
           [
             "외출 전에 한 번 더",
-            "기압이 급격히 떨어질 때나 외출 전에 알림을 받아보세요. 곧 비가 온다는 분 단위 알림은 Apple 날씨가 지원하는 지역에서만 받을 수 있습니다."
+            "기압이 급격히 떨어질 때, 외출 전에, 전선이 정한 거리 안으로 들어올 때 알림을 받아보세요. 곧 비가 온다는 분 단위 알림은 Apple 날씨가 지원하는 지역에서만 받을 수 있습니다."
           ]
         ],
         "image": "01-home",
@@ -435,8 +495,8 @@
         "id": "outdoor",
         "label": "야외",
         "tag": "산행과 야외 활동",
-        "title": "산에 오를 땐,\n고도계로.",
-        "body": "기압으로 고도를 계산하고, 시간에 따른 고도 변화를 그래프로 보여줍니다. 활동을 시작하면 누적 상승·하강 높이도 기록할 수 있습니다.",
+        "title": "산에 오를 땐,\n정상 날씨부터.",
+        "body": "출발지·능선·정상의 비, 기온, 돌풍을 예상 도착 시각에 맞춰 비교하세요. 산행 중에는 기압으로 고도와 누적 상승·하강 높이를 기록합니다.",
         "points": [
           [
             "고도는 기준에 맞게",
@@ -444,7 +504,11 @@
           ],
           [
             "산행 중 기압도 함께",
-            "기압 변화와 산악 날씨 관련 신호를 활동 기록과 함께 살펴보세요. 산행 전에는 공식 예보와 현장 상황을 꼭 확인하세요."
+            "기압 변화와 산악 날씨 관련 신호를 활동 기록과 함께 살펴보고, 산행 전날 저녁에는 브리핑을 받아보세요."
+          ],
+          [
+            "출발 전에 코스를 미리",
+            "GPX·KML 경로를 가져오면 지점마다 예상 도착 시각에 맞춰 고도를 반영한 기온·비·돌풍을 미리 볼 수 있습니다. 산행 전에는 공식 예보와 현장 상황을 꼭 확인하세요."
           ]
         ],
         "image": "05-outdoor",
@@ -460,11 +524,11 @@
         "points": [
           [
             "증상은 그날그날 기록",
-            "증상을 남기고 최근 기압 변화와 비교해보세요. 원한다면 건강 앱의 두통 기록을 가져오거나 저장할 수도 있습니다."
+            "증상을 남기고 최근 기압 변화와 비교해보세요. 원한다면 건강 앱의 두통 기록과 수면 시간을 가져오거나, 두통 기록을 건강 앱에 저장할 수도 있습니다."
           ],
           [
-            "큰 기압 변화는 알림으로",
-            "기압이 크게 달라질 때 알림을 받도록 설정할 수 있습니다. 증상과 기압의 관계를 살펴보는 기능으로, 의학적 원인을 밝혀주거나 질환을 진단하지는 않습니다."
+            "나에게 맞는 패턴 찾기",
+            "기록이 쌓이면 기압이 내려갈 때, 오를 때, 낮을 때 중 어떤 때 증상이 잦은지 살펴봅니다. 판단하기 이르면 그렇다고 알려줍니다. 의학적 원인을 밝혀주거나 질환을 진단하지는 않습니다."
           ]
         ],
         "image": "07-health",
@@ -484,7 +548,7 @@
     "lcdNote": "iPhone의 ‘관측소 표시’ 화면입니다. 기압계가 내장된 iPad도 고정 관측소로 쓸 수 있습니다.",
     "flowEyebrow": "주변 기압 흐름",
     "flowTitle": "주변의 기압을\n지도 위에서.",
-    "flowBody": "주변 공항과 연결된 내 기기의 관측값을 지도에 모았습니다. 어느 곳의 기압이 오르고 내리는지, 큰 변화가 어디서 시작됐는지 확인하세요.",
+    "flowBody": "주변 공항과 관측소, 내 기기의 관측값을 지도 하나에 모으고 등압선과 전선, 레이더를 함께 보여줍니다. 가까운 곳부터 최대 2,000km까지 기압이 어디서 오르고 내리는지 확인하세요.",
     "flowPoints": [
       [
         "오르고 내리는 기압",
@@ -493,6 +557,10 @@
       [
         "변화가 다가오는 방향",
         "여러 관측소에서 쓸 만한 신호가 모이면, 이동 방향과 속도를 계산해 예상 도착 시각을 보여줍니다."
+      ],
+      [
+        "지난 흐름에서 앞으로의 흐름까지",
+        "지난 몇 시간을 다시 돌려보고, 이어서 최대 12시간의 모델 일기도와 2시간까지의 레이더 이동 추정을 볼 수 있습니다. 예보 구간은 따로 표시합니다."
       ],
       [
         "도착 시각은 추정치",
@@ -507,19 +575,19 @@
       {
         "tag": "홈 화면",
         "title": "홈 화면에 두는\n작은 기상대.",
-        "body": "LCD 기압계나 강수 전망 위젯을 홈 화면에 추가하세요. 기압과 변화 추세, 확인 가능한 날씨 정보를 함께 보여줍니다.",
+        "body": "LCD 기압계, 시간별 비 막대가 있는 강수 전망, 레이더를 얹은 주변 기압 지도 위젯 중에서 고르세요. 큰 위젯과 스탠바이도 지원합니다.",
         "image": "13-widgets"
       },
       {
         "tag": "잠금 화면",
         "title": "잠금 화면에도\n기압계 하나.",
-        "body": "기록 중에는 기압계 실시간 현황을 확인할 수 있습니다. 업데이트 시점은 iOS 정책과 앱 실행 상태에 따라 달라집니다.",
+        "body": "기록 중에는 잠금 화면에 기압계를 띄워두고, 비나 전선이 다가오면 도착까지 남은 시간을 실시간 현황으로 보여줍니다. 업데이트 시점은 iOS가 정합니다.",
         "image": "14-lock-screen"
       },
       {
         "tag": "연결된 기기",
         "title": "여러 기기의 관측을\n한곳에서.",
-        "body": "같은 iCloud 계정에 연결된 관측소를 비교하세요. 페어링한 Apple Watch에서는 요약을 확인하고, 보조 기압 관측도 할 수 있습니다.",
+        "body": "같은 iCloud 계정의 관측소를 비교하세요. Apple Watch에서는 디지털 크라운을 돌려 지금 날씨, 비, 다가오는 일을 넘겨 봅니다. Mac 메뉴바 앱도 준비하고 있습니다.",
         "image": "11-connected-devices"
       }
     ],
@@ -546,7 +614,7 @@
     "weightNote": "세 자료가 모두 있을 때의 기본 반영 비율입니다. 자료가 부족하면 비율이 달라집니다. 백분율은 각 자료의 반영 비율을 뜻하며, 예측 정확도를 나타내는 수치는 아닙니다.",
     "compareTag": "예측과 실제 결과 비교",
     "compareTitle": "예보가 맞았는지도\n확인할 수 있도록.",
-    "compareBody": "앱은 같은 시점에 여러 방식으로 계산한 예측을 남겨두었다가, 나중에 실제 날씨와 맞춰봅니다. 기본 방식과 바람 정보를 더한 두 방식이 어떻게 달랐는지 점수와 그래프로 살펴보세요.",
+    "compareBody": "앱은 같은 시점에 15가지 방식으로 계산한 예측을 남겨두었다가, 나중에 실제 날씨와 맞춰봅니다. 우리 지역에서 어떤 방식이 잘 맞았는지 점수와 그래프로 살펴보고, 화면에 쓸 방식을 고를 수 있습니다.",
     "compareNote": "화면의 점수와 그래프는 예시입니다. 실제 환경에서 예측 성능이 좋아졌다는 뜻은 아닙니다.",
     "compareLink": "예측 방식 비교 자세히 보기",
     "galleryEyebrow": "화면으로 살펴보기",
@@ -562,7 +630,7 @@
     "previous": "이전 화면 보기",
     "next": "다음 화면 보기",
     "openImage": "스크린샷 확대",
-    "galleryNote": "화면은 영문 버전으로 촬영했으며, 표시된 수치는 예시입니다. 앱은 한국어와 영어를 지원합니다. 이 페이지에서도 스크린샷은 영문으로 표시됩니다.",
+    "galleryNote": "화면은 영문 버전으로 촬영했으며, 표시된 수치는 예시입니다. 앱은 한국어, 영어, 일본어를 지원합니다.",
     "screenCount": "{n}개 화면",
     "close": "스크린샷 닫기",
     "previousImage": "이전 스크린샷",
@@ -573,15 +641,15 @@
     "privacyCards": [
       [
         "관측과 증상 기록은 기기에",
-        "상세 관측값과 증상 기록은 기기에 저장합니다. 관측·진단 기록을 직접 살펴보려면 ZIP 파일로 내보낼 수 있습니다."
+        "관측값, 증상, 관심 지역, 산행 기록은 기기에 저장합니다. 진단용 ZIP이나 백업 파일로 언제든 내보낼 수 있습니다."
       ],
       [
         "기기 간 공유는 iCloud로",
-        "내 기기끼리 기록을 나누는 기능은 기본으로 켜져 있습니다. 기기 이름과 대략적인 위치, 5분 단위 기압 요약을 내 iCloud 계정의 비공개 저장 공간에 보관합니다. 앱에서 데이터를 삭제해도 iCloud 기록은 남으니, iCloud 저장 공간 설정에서 따로 지워주세요."
+        "내 기기끼리 기록을 나누는 기능은 기본으로 켜져 있습니다. 기기 이름과 대략적인 위치, 기압 요약을 내 iCloud 계정의 비공개 저장 공간에 보관합니다. 설정의 ‘내 iCloud 자료 삭제’로 언제든 지울 수 있습니다."
       ],
       [
         "권한은 기능에 맞게",
-        "동작·위치 권한은 기압을 기록하고 보정하는 데 쓰입니다. 건강 앱 접근은 선택 사항입니다. 날씨와 고도 정보를 받아올 때는 해당 서비스에 대략적인 위치를 보냅니다."
+        "동작·위치 권한은 기압을 기록하고 보정하는 데 쓰입니다. 건강 앱 접근은 선택 사항입니다. 날씨와 지도, 레이더를 받아올 때는 해당 서비스에 대략적인 위치를 보냅니다."
       ]
     ],
     "privacyLink": "개인정보 처리방침 전체 보기",
@@ -589,7 +657,7 @@
     "faqs": [
       [
         "어떤 기기에서 쓸 수 있나요?",
-        "iOS/iPadOS 17 이상인 iPhone과 iPad를 지원합니다. Apple Watch 연동에는 watchOS 10 이상이 필요합니다. 기압을 직접 재려면 기압계가 내장되어 있어야 합니다. Apple Watch는 iPhone과 함께 사용하는 보조 기기로, 혼자서 예보를 계산하지는 않습니다."
+        "iOS/iPadOS 17 이상인 iPhone과 iPad를 지원합니다. Apple Watch 연동에는 watchOS 10 이상이 필요합니다. 기압을 직접 재려면 기압계가 내장되어 있어야 합니다. Apple Watch는 iPhone과 함께 사용하는 보조 기기로, 혼자서 예보를 계산하지는 않습니다. 앱은 한국어, 영어, 일본어로 쓸 수 있습니다."
       ],
       [
         "기온과 습도도 직접 재나요?",
@@ -606,6 +674,10 @@
       [
         "앱을 닫아도 기록과 알림이 계속되나요?",
         "백그라운드 실행과 위젯 새로고침, 실시간 현황은 iOS가 관리합니다. 권한과 배터리 설정, 지역과 데이터 제공 여부에 따라 작동이 달라집니다. 끊김 없는 센서 기록이나 정확한 알림 도착 시각을 보장하지는 않습니다."
+      ],
+      [
+        "Mac에서도 볼 수 있나요?",
+        "macOS 14 이상용 메뉴바 앱을 준비하고 있습니다. 같은 iCloud 계정의 iPhone·iPad가 올린 위치 없는 요약을 받아 메뉴바에 기압과 경향을 보여줍니다."
       ],
       [
         "앱은 어디서 받을 수 있나요?",
@@ -626,37 +698,45 @@
     "privacyPage": {
       "title": "개인정보 처리방침",
       "description": "기상대 앱이 기압 기록, 위치, iCloud 공유, 건강 데이터를 다루는 방식입니다.",
-      "updated": "최종 수정일: 2026년 11월 3일",
+      "updated": "최종 수정일: 2026년 12월 15일",
       "intro": "기상대에는 계정, 광고, 분석·추적 도구가 없습니다. 개발자는 앱을 위한 서버를 운영하지 않으며 사용자의 기록을 받지 않습니다. 이 문서는 데이터가 어디에 저장되고, 앱이 동작하기 위해 어떤 정보가 외부 서비스로 전달되는지 설명합니다.",
       "sections": [
         [
           "기기에 저장하는 정보",
           [
-            "기압, 고도, 관측값, 보정값, 예측, 증상 기록은 기기에 저장합니다.",
-            "현재 자동 보관 기간은 원시 기압 샘플 약 48시간, 1분 관측·보정·예측 365일, 이벤트 로그 90일, Apple Watch 원시 측정값 30일입니다.",
-            "기록을 지우려면 앱의 설정 → ‘모든 데이터 삭제’를 누르거나 앱을 삭제하세요."
+            "기압, 고도, 관측값, 보정값, 예측, 증상 기록, 날씨 북마크와 메모, 관심 지역, 가져온 코스, 산행 기록은 기기에 저장합니다.",
+            "현재 자동 보관 기간은 원시 기압 샘플 약 48시간, 1분 관측·보정·예측 365일, 진단 이벤트 로그 90일, Apple Watch 원시 측정값 30일입니다. 북마크, 증상, 산행 기록은 직접 지울 때까지 보관합니다.",
+            "설정 → ‘모든 데이터 삭제’는 기록된 관측값을 지우고, 이 기기의 iCloud 기록 삭제도 시도합니다. 북마크와 증상은 각 목록에서 하나씩 지울 수 있습니다. 앱을 삭제하면 기기에 저장된 모든 정보가 지워집니다."
           ]
         ],
         [
           "내 기기 간 공유 (iCloud)",
           [
-            "‘다른 기기와 함께 쓰기’는 기본으로 켜져 있습니다. 켜져 있으면 기기 이름(직접 바꾸지 않았다면 ‘iPhone’ 또는 ‘iPad’), 약 100m 단위로 반올림한 위치, 5분 단위 기압 요약을 내 iCloud 계정의 비공개 데이터베이스에 저장합니다. 같은 Apple 계정에 로그인한 기기만 읽을 수 있고, 개발자는 접근할 수 없습니다.",
-            "이 설정을 끄면 새로 올리지 않습니다. 앱의 ‘모든 데이터 삭제’는 이미 iCloud에 올라간 기록을 지우지 않습니다. 오래된 기압 요약은 앱이 가능한 범위에서 정리하지만, 기기 정보에는 자동 만료 기간이 없습니다.",
-            "iCloud에 남은 기록을 지우려면 iPhone 설정 → [내 이름] → iCloud → 계정 저장 공간 관리에서 기상대(Pocket Weather Station)가 보이면 선택해 데이터를 삭제하세요. iCloud에 저장된 데이터에는 Apple의 iCloud 약관과 개인정보 처리방침이 적용됩니다."
+            "‘다른 기기와 함께 쓰기’는 기본으로 켜져 있습니다. 켜져 있으면 무작위 기기 ID, 기기 이름(직접 바꾸지 않았다면 ‘iPhone’ 또는 ‘iPad’), 약 100m 단위로 반올림한 위치, 5분 단위 기압 요약을 내 iCloud 계정의 비공개 데이터베이스에 저장합니다. 같은 Apple 계정에 로그인한 기기만 읽을 수 있고, 개발자는 접근할 수 없습니다.",
+            "Mac 메뉴바 앱을 위해 기기마다 위치가 없는 요약(해면기압, 3시간 경향, 폭풍 단계, 머리말, 비 확률, 48시간 평균, 기상 타임라인)도 저장합니다. 기준 관측소에서 ‘SYNOP 중계’를 켜면, 공개 기상 관측 자료를 내 다른 기기가 쓸 수 있도록 비공개 데이터베이스에 함께 저장합니다.",
+            "각 기기는 7일이 지난 자기 요약을 iCloud에서 지웁니다. 이 설정을 끄면 새로 올리지 않습니다. 설정 → 다른 기기 (iCloud) → ‘내 iCloud 자료 삭제’를 누르면 공유가 꺼지고 이 기기의 기록과 최근 요약이 지워집니다. iPhone 설정 → [내 이름] → iCloud → 계정 저장 공간 관리에서 앱 데이터를 지울 수도 있습니다. iCloud에 저장된 데이터에는 Apple의 iCloud 약관과 개인정보 처리방침이 적용됩니다."
           ]
         ],
         [
-          "날씨·고도·관측소 서비스",
+          "날씨·지도·관측 서비스",
           [
-            "예보, 과거 날씨, 고도, 주변 관측소 자료를 받아오기 위해 다음 서비스에 위치 정보를 보냅니다: Apple WeatherKit, Open-Meteo(예보·과거 날씨·고도), 미국 해양대기청(NOAA) 항공기상센터(공항 관측).",
-            "예보와 과거 날씨는 소수점 둘째 자리(약 1km)로 반올림한 좌표를, 공항 관측은 주변 영역을, 고도는 주변 약 100m 간격의 지점을 사용합니다.",
-            "일반적인 인터넷 요청과 마찬가지로 이 서비스들은 IP 주소도 받습니다. 각 서비스의 개인정보 처리방침이 적용됩니다. 증상 기록과 원시 센서 기록은 이 서비스들로 보내지 않습니다."
+            "예보, 과거 날씨, 고도를 받아오기 위해 Apple WeatherKit, Open-Meteo, MET Norway에 소수점 둘째 자리(약 1km)로 반올림한 좌표를 보냅니다. 고도는 주변 약 100m 간격의 지점을 사용합니다.",
+            "레이더 영상은 RainViewer에서 받으며, 지도 범위를 정하는 데 대략적인 위치를 씁니다. 지도와 장소 검색, 위젯 배경 지도는 Apple 지도를 사용하며, 검색창에 입력한 장소 이름은 추천 결과를 위해 Apple로 전송됩니다.",
+            "주변 관측 자료는 미국 해양대기청(NOAA) 항공기상센터, 각국 기상청, 해양 부이 관측망 같은 공개 기상 관측망에서 받습니다. 요청에는 주변 영역을 담거나, 전체 자료를 받을 때는 위치를 담지 않습니다.",
+            "‘MOS 시험 모델 비교’를 켜면 반올림한 좌표로 Open-Meteo의 과거 예보 자료도 요청합니다.",
+            "일반적인 인터넷 요청과 마찬가지로 이 서비스들은 IP 주소도 받습니다. 각 서비스의 개인정보 처리방침이 적용됩니다. 증상 기록, 건강 데이터, 원시 센서 기록은 이 서비스들로 보내지 않습니다."
+          ]
+        ],
+        [
+          "기기 안 날씨 브리핑",
+          [
+            "iOS 26 이상에서는 Apple Intelligence가 기기 안에서 날씨 브리핑을 만듭니다. 이를 위해 서버로 보내는 내용은 없습니다."
           ]
         ],
         [
           "건강 데이터",
           [
-            "건강 앱 접근은 선택 사항입니다. 허용하면 두통 기록을 가져오거나 저장할 수 있습니다. 그 밖의 증상은 앱 안에만 남습니다.",
+            "건강 앱 접근은 선택 사항입니다. 허용하면 두통 기록을 가져오거나 저장할 수 있고, 따로 켜면 수면 시간도 가져옵니다. 그 밖의 증상은 앱 안에만 남습니다.",
             "건강 데이터는 광고에 쓰지 않고, 제3자와 공유하지 않으며, 날씨 서비스로 보내지 않습니다."
           ]
         ],
@@ -665,19 +745,19 @@
           [
             "동작 및 피트니스: 기압계를 읽고 움직임을 감지해, 걷거나 엘리베이터를 탈 때의 기압 변화를 날씨 변화와 구분합니다.",
             "위치: 지역 예보, 주변 관측소, 고도 기준을 찾고 기압 값을 보정하는 데 씁니다. ‘항상 허용’을 선택하면 앱을 닫아도 기압 기록을 이어갑니다.",
-            "알림: 직접 켠 기압·강수·외출 알림을 보냅니다."
+            "알림: 직접 켠 기압·강수·전선·외출 알림을 보냅니다."
           ]
         ],
         [
           "위젯, Apple Watch, 실시간 현황",
           [
-            "위젯과 Apple Watch 앱, 실시간 현황은 기기 안에서 공유한 데이터를 사용합니다. Apple Watch에서 남긴 증상 기록은 iPhone으로 전달됩니다. 실시간 현황은 푸시 서버를 쓰지 않습니다."
+            "위젯과 Apple Watch 앱, 실시간 현황은 기기 안에서 공유한 데이터를 사용합니다. 주변 기압 흐름 위젯은 소수점 둘째 자리로 반올림한 좌표를 가운데로 한 지도 그림을 기기에 저장합니다. Apple Watch에서 남긴 증상과 북마크는 iPhone으로 전달됩니다. 실시간 현황은 푸시 서버를 쓰지 않습니다."
           ]
         ],
         [
-          "내보내기",
+          "내보내기와 백업",
           [
-            "직접 만든 ZIP 파일에는 관측 위치, 시각, 이벤트 내용이 들어갈 수 있습니다. 저장하거나 공유할 곳은 사용자가 정합니다."
+            "진단용 ZIP 파일에는 관측 위치, 시각, 이벤트 내용이 들어갈 수 있습니다. 백업 파일(.pwsbackup)에는 관측, 예측, 증상, 북마크, 산행 기록이 들어 있으며 앱에서 따로 암호화하지 않습니다. 저장하거나 공유할 곳은 사용자가 정하니 신중하게 보관하세요."
           ]
         ],
         [
@@ -699,7 +779,7 @@
         [
           "지원 기기",
           [
-            "iOS/iPadOS 17 이상인 iPhone과 iPad를 지원합니다. 기압을 직접 재려면 기압계가 내장된 기기여야 합니다. Apple Watch 앱은 watchOS 10 이상과 페어링한 iPhone이 필요합니다."
+            "iOS/iPadOS 17 이상인 iPhone과 iPad를 지원합니다. 기압을 직접 재려면 기압계가 내장된 기기여야 합니다. Apple Watch 앱은 watchOS 10 이상과 페어링한 iPhone이 필요합니다. 기기 안 날씨 브리핑은 iOS 26 이상과 Apple Intelligence가 필요합니다."
           ]
         ],
         [
@@ -721,6 +801,12 @@
           ]
         ],
         [
+          "날씨 브리핑이 보이지 않아요",
+          [
+            "브리핑은 iOS 26 이상과 앱 언어에 맞는 Apple Intelligence 모델이 필요합니다. 설정 → 정보 → 온디바이스 브리핑에서 사용할 수 있는지 확인하세요. 브리핑이 없어도 예보와 표는 그대로 보입니다."
+          ]
+        ],
+        [
           "기록이나 위젯, 알림이 멈춰요",
           [
             "백그라운드 실행, 위젯 새로고침, 실시간 현황은 iOS가 관리합니다. 저전력 모드와 권한, 배터리 설정에 따라 달라집니다. 책상 위 관측소로 쓸 때는 ‘관측소 표시’를 열어두고 전원을 연결하세요."
@@ -733,13 +819,47 @@
           ]
         ],
         [
+          "새 기기로 옮기고 싶어요",
+          [
+            "설정 → 백업과 복원 → ‘백업 파일 만들기’로 파일을 만든 다음, 새 기기에서 ‘백업에서 복원’을 고르세요. 복원하면 기록을 합치고 겹치는 기록은 건너뜁니다. 백업 파일은 암호화되지 않으니 신중하게 보관하세요."
+          ]
+        ],
+        [
           "데이터를 지우고 싶어요",
           [
-            "앱의 설정 → ‘모든 데이터 삭제’를 누르세요. 이미 iCloud로 공유된 기록은 iPhone 설정 → [내 이름] → iCloud → 계정 저장 공간 관리에서 따로 지워야 합니다. 자세한 내용은 개인정보 처리방침을 참고하세요."
+            "앱의 설정 → ‘모든 데이터 삭제’를 누르세요. 이 기기가 iCloud로 공유한 기록은 설정 → 다른 기기 (iCloud) → ‘내 iCloud 자료 삭제’로 지울 수 있습니다. 자세한 내용은 개인정보 처리방침을 참고하세요."
           ]
         ]
       ]
-    }
+    },
+    "moreEyebrow": "그 밖의 기능",
+    "moreTitle": "작은 기능까지.\n일상에 쓸모 있게.",
+    "moreFeatures": [
+      [
+        "관심 지역",
+        "이름으로 검색하거나 같은 iCloud 계정의 다른 기기 위치를 골라 최대 5곳을 저장하고, 그곳의 타임라인과 비 예보를 확인하세요."
+      ],
+      [
+        "조건 알림",
+        "전선이 정한 거리 안에 들어올 때, 비와 눈의 경계에 가까울 때, 산행 전날 저녁에 알려줍니다."
+      ],
+      [
+        "상황판",
+        "기압과 전선, 레이더, 24시간 기압 그래프를 한 화면에. 아이패드나 외부 디스플레이에 띄워두세요."
+      ],
+      [
+        "기기 안 날씨 브리핑",
+        "iOS 26 이상에서 Apple Intelligence가 지금 예보를 쉬운 말로 짧게 정리합니다. 기기 안에서 만들어집니다."
+      ],
+      [
+        "기상 연감",
+        "1년 동안의 최저·최고 기압, 가장 큰 변화, 달마다 예측이 맞은 비율을 모아 이미지로 공유하세요."
+      ],
+      [
+        "백업과 복원",
+        "관측, 예측, 증상, 산행 기록을 백업 파일 하나로 새 기기에 옮길 수 있습니다."
+      ]
+    ]
   },
   "screens": [
     {
@@ -747,16 +867,16 @@
       "group": 1,
       "en": "Today’s weather",
       "ko": "오늘의 날씨",
-      "enBody": "Rain chances, pressure, and current conditions.",
-      "koBody": "시간대별 강수 가능성과 현재 기압, 기온, 습도."
+      "enBody": "The weather scene, a 24-hour timeline, and current conditions.",
+      "koBody": "날씨 장면과 24시간 타임라인, 지금 날씨."
     },
     {
       "id": "02-prediction-rationale",
       "group": 1,
       "en": "Behind the prediction",
       "ko": "예측 근거",
-      "enBody": "See the sources behind your rain outlook.",
-      "koBody": "어떤 자료로 강수 가능성을 계산했는지 확인."
+      "enBody": "The sources behind your rain outlook, and how sure it is.",
+      "koBody": "어떤 자료로 계산했는지, 얼마나 확신하는지 확인."
     },
     {
       "id": "03-chart-lcd",
@@ -777,18 +897,18 @@
     {
       "id": "05-outdoor",
       "group": 2,
-      "en": "Outdoor tracking",
-      "ko": "야외 활동 기록",
-      "enBody": "Altitude, altitude changes, and total ascent and descent.",
-      "koBody": "현재 고도와 고도 변화, 누적 상승·하강 높이."
+      "en": "Hike briefing",
+      "ko": "산행 브리핑",
+      "enBody": "Rain, temperature, and gusts at each point, timed to your arrival.",
+      "koBody": "지점마다 도착 시각에 맞춘 비·기온·돌풍."
     },
     {
       "id": "06-pressure-flow-map",
       "group": 2,
       "en": "Nearby pressure map",
       "ko": "주변 기압 지도",
-      "enBody": "Pressure changes at nearby stations and estimated movement.",
-      "koBody": "주변 관측소의 기압 변화와 추정 이동 방향."
+      "enBody": "Nearby stations, isobars, and radar on one map.",
+      "koBody": "주변 관측소와 등압선, 레이더를 지도 하나에."
     },
     {
       "id": "07-health",
@@ -843,8 +963,8 @@
       "group": 3,
       "en": "Home Screen widgets",
       "ko": "홈 화면 위젯",
-      "enBody": "The LCD barometer and rain outlook on your Home Screen.",
-      "koBody": "LCD 기압계와 강수 전망을 홈 화면에서."
+      "enBody": "The LCD barometer, rain outlook, and nearby pressure map.",
+      "koBody": "LCD 기압계, 강수 전망, 주변 기압 지도를 홈 화면에서."
     },
     {
       "id": "14-lock-screen",
