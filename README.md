@@ -1,6 +1,6 @@
 # Pocket Weather Station · Website
 
-The bilingual product website for **Pocket Weather Station / 기상대**, published with GitHub Pages.
+The bilingual product website for **Pocket Weather Station / 주머니 기상대**, published with GitHub Pages.
 
 - [English](https://fortranmentis.github.io/pocket_weather_station_hp/)
 - [한국어](https://fortranmentis.github.io/pocket_weather_station_hp/ko/)
