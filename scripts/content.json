@@ -137,6 +137,38 @@
       ]
     ],
     "flowLink": "Look at the map",
+    "relayEyebrow": "iPad AS A FIXED STATION",
+    "relayTitle": "Your iPad,\nyour own weather server.",
+    "relayBody": "Leave an iPad with a barometer in one place and it becomes a fixed station. Every 15 minutes it gathers surface observations from around the world and sends them to iCloud. Your iPhone picks up only the ones near you.",
+    "relaySteps": [
+      [
+        "Stations worldwide",
+        "Public reports from national weather services"
+      ],
+      [
+        "iPad",
+        "Gathers them every 15 minutes, then sends them to your iCloud"
+      ],
+      [
+        "iPhone",
+        "Picks up only what’s nearby"
+      ]
+    ],
+    "relayPoints": [
+      [
+        "A more detailed weather map",
+        "Follow pressure and fronts with added observations from places an iPhone can’t easily reach by itself."
+      ],
+      [
+        "A pressure trend without gaps",
+        "Even while your iPhone is on the move, an iPad within 30 km keeps the trend going."
+      ],
+      [
+        "Less work for your iPhone",
+        "The iPad gathers the station data, saving your iPhone data and battery."
+      ]
+    ],
+    "relayNote": "Requires the same iCloud account. On the iPad, turn on Reference station mode and SYNOP relay, and keep the app on screen.",
     "ecosystemEyebrow": "WIDGETS AND DEVICES",
     "ecosystemTitle": "Weather at a glance.\nNo need to open the app.",
     "ecosystemBody": "On your Home Screen, Lock Screen, and wrist. Checking pressure and the weather takes just a glance.",
@@ -238,7 +270,7 @@
       ],
       [
         "Can I turn an iPad into a desk station?",
-        "Yes, on a device with a supported barometer. Keep it at a fixed location, enable Reference station mode, start recording, and open Station display. The full-screen view keeps the display awake while open. External power is recommended for long sessions."
+        "Yes, on a device with a supported barometer. Keep it at a fixed location, enable Reference station mode, start recording, and open Station display. The full-screen view keeps the display awake while open. External power is recommended for long sessions. With SYNOP relay on, it also gathers surface observations from around the world every 15 minutes, so an iPhone on the same iCloud account can pick up the ones nearby."
       ],
       [
         "Are background updates and alerts continuous?",
@@ -1101,6 +1133,38 @@
       ]
     ],
     "flowLink": "지도 자세히 보기",
+    "relayEyebrow": "iPad 고정 관측소",
+    "relayTitle": "iPad를\n나만의 관측 서버로.",
+    "relayBody": "기압계가 있는 iPad를 한자리에 두면 고정 관측소가 됩니다. 전 세계 지상 관측을 15분마다 모아 iCloud로 보내고, iPhone은 필요한 주변 자료만 받아 갑니다.",
+    "relaySteps": [
+      [
+        "전 세계 지상 관측",
+        "각국 기상 관측소의 공개 자료"
+      ],
+      [
+        "iPad",
+        "15분마다 모아 내 iCloud로"
+      ],
+      [
+        "iPhone",
+        "내 주변 자료만 골라 받기"
+      ]
+    ],
+    "relayPoints": [
+      [
+        "더 촘촘한 일기도",
+        "iPhone이 직접 받기 어려운 지역의 관측까지 더해 기압 흐름과 전선을 살펴봅니다."
+      ],
+      [
+        "끊기지 않는 기압 추이",
+        "iPhone이 이동 중이어도 30km 안에 있는 iPad의 기록으로 흐름을 이어 갑니다."
+      ],
+      [
+        "가벼워지는 iPhone",
+        "관측 자료를 iPad가 대신 모아 데이터와 배터리를 아낍니다."
+      ]
+    ],
+    "relayNote": "같은 iCloud 계정이 필요합니다. iPad에서 ‘기준 관측소 모드’와 ‘SYNOP 중계’를 켜고 앱을 화면에 띄워 두세요.",
     "ecosystemEyebrow": "위젯과 기기 연동",
     "ecosystemTitle": "앱을 열지 않아도\n날씨는 눈앞에.",
     "ecosystemBody": "홈 화면에서, 잠금 화면에서, 손목 위에서도. 기압과 날씨를 확인하는 일이 한결 간편해집니다.",
@@ -1202,7 +1266,7 @@
       ],
       [
         "iPad를 책상 위 관측소로 쓸 수 있나요?",
-        "기압계가 내장된 iPad라면 가능합니다. 고정된 위치에 두고 ‘기준 관측소 모드’를 켠 다음, 기록을 시작하고 ‘관측소 표시’를 여세요. 이 화면을 열어둔 동안에는 화면이 자동으로 꺼지지 않도록 합니다. 오래 켜둘 때는 전원을 연결하는 것이 좋습니다."
+        "기압계가 내장된 iPad라면 가능합니다. 고정된 위치에 두고 ‘기준 관측소 모드’를 켠 다음, 기록을 시작하고 ‘관측소 표시’를 여세요. 이 화면을 열어둔 동안에는 화면이 자동으로 꺼지지 않도록 합니다. 오래 켜둘 때는 전원을 연결하는 것이 좋습니다. ‘SYNOP 중계’까지 켜면 전 세계 지상 관측을 15분마다 모아, 같은 iCloud 계정의 iPhone이 주변 자료를 받아 쓰게 합니다."
       ],
       [
         "앱을 닫아도 기록과 알림이 계속되나요?",
