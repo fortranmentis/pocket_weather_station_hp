@@ -467,7 +467,7 @@
         "items": [
           [
             "r4.0 Base",
-            "Combines several forecast models with the last six hours at a nearby airport."
+            "Combines several forecast models with recent observations at a nearby airport."
           ],
           [
             "r4.1–r4.5 Adjusted",
@@ -479,7 +479,7 @@
           ],
           [
             "r4.7 Device pressure",
-            "Adds your device’s pressure change to the change at airports."
+            "Mixes your device’s pressure change into the change at airports."
           ]
         ]
       },
@@ -498,7 +498,7 @@
           ],
           [
             "r5.0 MetaStacker",
-            "Combines MOS, regional forecasts, and the two models above."
+            "Combines a regional MOS with the two models above."
           ],
           [
             "r5.1–r5.3 By setting",
@@ -526,7 +526,442 @@
         "Depending on where you are, one from Korea, Japan, France, Canada, Australia, or the UK."
       ]
     ],
-    "modelsNote": "The r4 and r5 models are trials. They run only when “Compare trial MOS model” is on in Settings, and may give no value where data is limited. A higher number does not mean a more accurate model. Apple Intelligence only writes the weather briefing; it does not calculate the chance of rain."
+    "modelsNote": "The r4 and r5 models are trials. They run only when “Compare trial MOS model” is on in Settings, and may give no value where data is limited. A higher number does not mean a more accurate model. Apple Intelligence only writes the weather briefing; it does not calculate the chance of rain.",
+    "modelsPage": {
+      "title": "29 prediction models, one by one",
+      "description": "How the 29 models in Pocket Weather Station calculate the chance of rain: pressure and forecast blends, MOS trained on station records, decision trees, a neural network, and stacking, in plain language.",
+      "intro": "The app starts with r2.1, its default model, and can calculate 28 others alongside it for comparison. This page explains what each one looks at and how it reaches a chance of rain. For the machine learning models, it starts with the principles.",
+      "contents": "On this page",
+      "sections": [
+        {
+          "id": "basics",
+          "nav": "What every model has in common",
+          "title": "What every model has in common",
+          "body": [
+            "All 29 models answer the same question: will it rain at least once in the next 3, 6, 12, or 24 hours? Rain means at least 0.1 mm in any single hour.",
+            "When a model combines several sources, it does not average the percentages. It converts each one to log odds: the chance of rain divided by the chance of no rain, then the logarithm. A 50% chance becomes 0, evidence for rain adds, and evidence against it subtracts. The total is converted back to a percentage at the end.",
+            "Once the period has passed, the app checks each prediction against the weather. The Brier score averages the squared difference between the predicted chance and the outcome, counting rain as 1 and no rain as 0. Closer to 0 is better."
+          ]
+        },
+        {
+          "id": "blends",
+          "nav": "Pressure and forecast blends, r2.1–r3.5",
+          "tag": "r2.1–r3.5 · 15 MODELS",
+          "title": "Pressure and forecast blends",
+          "body": [
+            "These models combine sources using rules and weights set by hand. Most add one thing to the version before, so comparing two neighbors shows whether that one thing helps where you are."
+          ],
+          "items": [
+            [
+              "r2.1",
+              "Default",
+              [
+                "Finds three separate chances and blends them. The first comes from pressure: it starts at 75% for a sea-level pressure of 990 hPa, 40% at 1010 hPa, and 10% at 1030 hPa, then rises if pressure has fallen over three hours and drops if it has risen. Dry climates and dry seasons lower it; moist air raises it.",
+                "The second is how often it has rained here in the same month and at the same time of day. The third is the chance of rain in the weather forecast. The blend is 25% pressure, 10% local history, and 65% forecast. Without a forecast, it uses 60% pressure and 40% local history. In the tropics, where pressure says less about rain, the pressure share is halved."
+              ]
+            ],
+            [
+              "r2.2",
+              "Wind (model)",
+              [
+                "Adds wind from the forecast model to r2.1. It checks whether rain has been more common here with the current wind direction. The chance goes up if the wind turns counterclockwise while pressure falls, and down if it turns clockwise while pressure rises (the directions are reversed in the Southern Hemisphere). Those changes are typical as a front approaches and then passes."
+              ]
+            ],
+            [
+              "r2.3",
+              "Wind (observed)",
+              [
+                "The same calculation as r2.2, but it uses wind measured at an airport within 25 km when there is one, and the forecast model’s wind otherwise."
+              ]
+            ],
+            [
+              "r2.4",
+              "Pressure signal",
+              [
+                "Pressure that barely moves says little. When the three-hour change is 1 hPa or less, the pressure share drops to a quarter of its usual size and the rest goes to the forecast. The full share returns as the change nears 3 hPa."
+              ]
+            ],
+            [
+              "r2.5",
+              "Chance over the period",
+              [
+                "Earlier versions use the highest hourly chance in the period. r2.5 calculates the chance of rain at least once. Rain often lasts several hours, so it treats three hours as one block. With 30% in each of six hours, the earlier method gives 30% and r2.5 gives about 51%."
+              ]
+            ],
+            [
+              "r2.6",
+              "Nearby pressure",
+              [
+                "When this device’s pressure is not usable, because you are moving or recording was interrupted, it borrows pressure from another device of yours or an airport nearby. Borrowed pressure counts for less: 75% of the usual share from your own device and 50% from an airport."
+              ]
+            ],
+            [
+              "r2.7",
+              "Radar",
+              [
+                "Reads nearby rain and its approach speed from weather radar, and mixes that in at 35% for the 3-hour chance and 15% for the 6-hour chance. If radar shows rain where you are, neither falls below 80%. Images more than 40 minutes old are not used."
+              ]
+            ],
+            [
+              "r2.8",
+              "Forecast age",
+              [
+                "Trusts an old forecast less. The forecast keeps its full share for three hours, then loses weight until 40% of it is left at 12 hours. What it loses goes to the pressure being measured now."
+              ]
+            ],
+            [
+              "r2.9",
+              "Local pressure rule",
+              [
+                "A pressure of 1010 hPa means different things on a coast and inland, in summer and in winter. This model looks through 20 years of reanalysis data for this area, finds times with a similar season, pressure, and pressure change, and uses how often rain followed. With few examples, it stays closer to the general rule in r2.1."
+              ]
+            ],
+            [
+              "r3.0",
+              "Multiple models",
+              [
+                "Counts how many of four models predict rain: ECMWF, GFS, ICON, and one regional model. When they disagree, the forecast share is cut by up to 40%. Models often misplace showers, so in unstable air (CAPE of 500 J/kg or more) this part keeps a 15–40% chance even if no model predicts rain."
+              ]
+            ],
+            [
+              "r3.1",
+              "Learned weights",
+              [
+                "Adjusts the weights in r3.0 using your own records. It fits a logistic regression to predictions and outcomes from within 200 km. With few records the weights stay near their starting values, and they follow the records more as those build up. It needs at least seven different days, with enough rainy and dry cases."
+              ]
+            ],
+            [
+              "r3.2",
+              "Calibrated",
+              [
+                "Checks whether it really rained about 60% of the time when r3.1 said 60%, and corrects the difference. The order of the chances never changes, and with few records the correction is small."
+              ]
+            ],
+            [
+              "r3.3",
+              "Time of day",
+              [
+                "Branches off from r3.0 and does no learning. The local pressure rule and local rain history can count the same seasonal information twice. So this model does not blend in the rain history; it only uses whether rain is more common at this time of day than the monthly average."
+              ]
+            ],
+            [
+              "r3.4",
+              "Pressure flow",
+              [
+                "Adds movement at nearby stations to r3.3. If a sudden pressure change, a front, or an area of sharply falling pressure looks likely to arrive within the period, the chance goes up. The size of that increase is a trial value, not yet fitted to observations."
+              ]
+            ],
+            [
+              "r3.5",
+              "Surface map",
+              [
+                "Reads your position on a weather map drawn from nearby observations. A trough, converging winds, or the area ahead of a front raises the chance; a ridge lowers it. The size of each change was fitted to 1.2 million airport observations in 17 Northern Hemisphere regions. The effect fades toward the equator.",
+                "If you choose a MOS or r5 model and it has too little data to give a value, the app shows r3.5 instead."
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "principles",
+          "nav": "How the machine learning works",
+          "title": "How the machine learning works",
+          "body": [
+            "Nobody writes the rules for the r4 and r5 models by hand. They are shown past forecasts and observations, asked whether it rained in each case, and find the rules themselves. The app contains the finished result, and your device only does the calculation. Four methods are used."
+          ],
+          "topics": [
+            {
+              "id": "trees",
+              "title": "Decision trees and boosting",
+              "body": [
+                "A decision tree is a chain of yes-or-no questions. Follow the answers down and you reach a small score: positive for rain, negative for no rain. Training decides which questions to ask, in what order, and where to set each limit.",
+                "One tree gives only a rough answer. So the second tree is built to predict what the first got wrong, the third what is still wrong after that, and so on. Adding small trees one after another like this is called gradient boosting. For each period, r4.0 adds up 80 trees and r5.4 adds up 100.",
+                "Hist in the name stands for histogram. Numbers are grouped into ranges before the limits are chosen, which keeps training fast with a lot of data. Each question also learns which way to go when a value is missing, so the model still works with some data absent."
+              ],
+              "figure": "boost"
+            },
+            {
+              "id": "network",
+              "title": "Neural network",
+              "body": [
+                "A neural network multiplies its inputs by weights, adds them up, bends the result, and repeats this over several layers. A tree switches its answer abruptly at a limit; a network’s answer changes smoothly as the input changes. The two tend to be wrong in different situations, which is why using both can help.",
+                "In training, the network predicts a chance for past cases, compares it with what happened, and shifts its weights slightly in the direction that reduces the error. This was repeated 12 times over the training data. The network in the app is small, with 11,844 adjustable numbers, so a phone can run it directly."
+              ],
+              "figure": "net"
+            },
+            {
+              "id": "stacking",
+              "title": "Stacking",
+              "body": [
+                "Stacking uses one more model to combine the answers of several others. Unlike a plain average, it learns from past results how much to trust each one. Here, each model’s log odds are multiplied by a weight and added. The models named MetaStacker work this way.",
+                "The combined result is then checked for order. Rain within 6 hours cannot be less likely than rain within 3. If the order is reversed, the periods involved are set to their average."
+              ]
+            },
+            {
+              "id": "calibration",
+              "title": "Calibration",
+              "body": [
+                "A model can be good at telling rainy days from dry ones and still say 70% when it rains 60% of the time. So the last 60 days of the training period are kept out of training and used to match the predicted chances to what actually happened. Overconfidence only shows up on data the model has not seen."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mos",
+          "nav": "MOS, trained on observations, r4.0–r4.7",
+          "tag": "r4.0–r4.7 · 8 MODELS · TRIAL",
+          "title": "MOS, trained on observations",
+          "body": [
+            "Model output statistics (MOS) is a long-established method in weather forecasting. It compares a forecast model’s past forecasts with what was observed, and corrects the model’s habits. If one model often overpredicts light rain, for example, 0.2 mm from that model alone raises the chance less.",
+            "r4.0 is the base. r4.1 to r4.5 adjust it using results collected near you, so they give no value until enough records have built up."
+          ],
+          "items": [
+            [
+              "r4.0",
+              "MOS base",
+              [
+                "Uses decision trees trained on records from 1,810 stations worldwide: 80 trees for each of the four periods. There are eight inputs. Five come from forecasts: rain from ECMWF, GFS, ICON, and AIFS, and CAPE, a measure of unstable air. Three come from an airport within 10 km: whether it is raining, the gap between temperature and dew point, and the three-hour pressure change.",
+                "With no airport nearby, it switches to separate trees trained only on forecasts, climate zone, season, and time of day. Another set covers times when AIFS is unavailable. It needs at least two forecast models to give a value."
+              ]
+            ],
+            [
+              "r4.1",
+              "MOS calibrated",
+              [
+                "Compares r4.0’s chances with outcomes within 200 km and corrects them where they run high or low in this area. It is the same method as r3.2."
+              ]
+            ],
+            [
+              "r4.2",
+              "MOS with r3.5",
+              [
+                "Blends r4.0 and r3.5. It compares predictions the two made at the same time and finds the mix with the smallest error. The fewer the records, the closer it stays to half and half."
+              ]
+            ],
+            [
+              "r4.3",
+              "MOS by situation",
+              [
+                "Calibrates each situation separately. It looks at whether forecasts over the last six hours moved toward rain, away from it, or stayed put, and whether pressure is lower than usual, higher, or about normal. Each situation needs its own records, so values take a long time to appear."
+              ]
+            ],
+            [
+              "r4.4",
+              "MOS by area and time",
+              [
+                "Within 50 km, splits the day into four parts and learns which forecast models did well in each. A model that did well counts up to twice as much, and one that did poorly as little as half. The result moves r4.0’s chance slightly."
+              ]
+            ],
+            [
+              "r4.5",
+              "MOS with device pressure",
+              [
+                "Pulls r4.0 toward the chance from your device’s pressure. How far depends on whether that would have reduced past errors, up to 35%. If it would not have helped, the pull is 0%."
+              ]
+            ],
+            [
+              "r4.6",
+              "MOS airports by terrain",
+              [
+                "Combines observations from several airports instead of one. Rain changes over short distances in mountains, so only close airports count for it, while pressure is taken from a wider area. The limits are 5 km for rain and 50 km for pressure change in mountains, 10 and 100 km near coasts, and 15 and 150 km inland. Up to five airports are used for each input, and those that are closer, at a similar height, and more recent count for more."
+              ]
+            ],
+            [
+              "r4.7",
+              "MOS airport and device pressure",
+              [
+                "Takes r4.6 and mixes your device’s pressure change into the three-hour change at airports, up to 35%. It does so only with a good-quality record from the last five minutes that is within 3 hPa of the airports."
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "device",
+          "nav": "Machine learning, combined, r5.0–r5.5",
+          "tag": "r5.0–r5.5 · 6 MODELS · TRIAL",
+          "title": "Machine learning, combined",
+          "body": [
+            "Two models calculate a chance directly (r5.4 and r5.5), and four combine several models (r5.0 to r5.3). The combinations are easier to follow once you know the first two, so those come first."
+          ],
+          "items": [
+            [
+              "r5.4",
+              "HistGBDT",
+              [
+                "Uses 100 boosted decision trees for each period. The principle is the same as r4.0, but there are 40 inputs instead of 8, and each tree can branch into 31 outcomes instead of 15.",
+                "The inputs include rain from four forecast models for each period, how far those models disagree, and CAPE, along with rain, pressure change, moisture, and wind at the airport. It also considers climate zone, season, time of day, elevation, distance to the coast, how hilly the area is, and typical rainfall. Each period is calculated separately, so a longer period can occasionally come out lower than a shorter one."
+              ]
+            ],
+            [
+              "r5.5",
+              "MT-MonoResNet",
+              [
+                "The name describes the design. MT, for multi-task, means one network handles all four periods, so what it learns for 3 hours can help with 24. ResNet means an earlier layer’s values are added back in later, so the original information is not lost as layers are stacked.",
+                "Mono, for monotonic, means the order is kept. The network finds the 3-hour value first, then adds an amount above zero for 6, 12, and 24 hours in turn. By design, a longer period can never come out lower than a shorter one. It uses the same 40 inputs as r5.4. Missing values are filled with the middle value from the training data, and for six important inputs the network is also told that the value was missing."
+              ]
+            ],
+            [
+              "r5.0",
+              "MetaStacker v2",
+              [
+                "Stacks a regional MOS with r5.4 and r5.5. The regional MOS is itself a mix of the worldwide r4.0, a MOS for your climate zone, and a MOS for your part of the world. In training, the weight for adding r4.0 directly came out as 0, so it counts only through the regional MOS. The table shows the actual weights in the app."
+              ],
+              "weights"
+            ],
+            [
+              "r5.1",
+              "Non-airport MetaStacker",
+              [
+                "A combination for places with no airport nearby. It leaves out all seven airport inputs and stacks a MOS, decision trees, and a neural network trained on the other 33, such as forecasts, terrain, and climate. The weights are 0.46–0.52 for the trees, 0.39–0.43 for the network, and 0.14–0.17 for the MOS.",
+                "If some forecast data is missing, the 12-hour chance comes straight from the MOS trained without airports, and the other periods are adjusted to stay in order with it."
+              ]
+            ],
+            [
+              "r5.2",
+              "Climate, region and terrain MetaStacker",
+              [
+                "Combines six answers: the worldwide MOS, a MOS for each of five climate zones, ten world regions, and three terrain types (mountain, shore, and inland), the decision trees, and the neural network. Most of the base weight goes to the trees, the network, and the regional MOS.",
+                "It then adds adjustments for your climate, region, and terrain. A category with fewer than 10 stations or 5,000 cases gets no adjustment and keeps the base weights, so the model does not lean too hard on thin data."
+              ]
+            ],
+            [
+              "r5.3",
+              "Maritime and island MetaStacker",
+              [
+                "Adds the influence of the sea to r5.2. The seventh answer comes from 90 decision trees trained separately on coastal and tropical data. They are used within 25 km of a coast or in a tropical climate; elsewhere the general trees take their place.",
+                "Distance to the coast is split into within 2 km, within 25 km, and farther, and paired with the climate zone. Rain on a tropical island and rain on a cold coast come about in different ways, even at the same distance from the sea."
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "training",
+          "nav": "Training data and limits",
+          "title": "Training data and limits",
+          "body": [
+            "The machine learning models were trained on past forecasts and ground observations from March 2024 to November 2026. r5.4 and r5.5 each learned from 600,000 cases, then had their chances calibrated on 150,000 cases from the last 60 days. They do not change while you use the app. Only r3.1, r3.2, and r4.1 to r4.5 adjust to your records, and that happens on your device.",
+            "A more complex design or a higher number does not mean a more accurate model. In places or weather that are rare in the training data, a simpler model may do better. Before you switch, we suggest collecting at least 14 days and 50 checked predictions on the comparison screen.",
+            "The r4 and r5 models run only when “Compare trial MOS model” is on in Settings. When it is on, the app also requests past forecast runs from Open-Meteo, using coordinates rounded to two decimal places."
+          ]
+        }
+      ],
+      "boost": {
+        "title": "Example: how 80 trees build a chance of rain",
+        "caption": "Calculated with the 3-hour r4.0 model in the app. In this made-up situation it is not raining, and the 3-hour rain forecasts are 1.2 mm from ECMWF, 0.8 mm from AIFS, 0.4 mm from GFS, and 0 mm from ICON. The gap between temperature and dew point is 3°C, pressure has changed by −1.5 hPa in three hours, and CAPE is 50 J/kg.",
+        "treeTitle": "Questions in the first tree",
+        "sumTitle": "The chance as trees are added",
+        "questions": [
+          [
+            "Is it raining at the airport now?",
+            "No"
+          ],
+          [
+            "Does ECMWF predict 0.1 mm or more?",
+            "Yes"
+          ],
+          [
+            "Does ICON predict 0.1 mm or more?",
+            "No"
+          ],
+          [
+            "Is CAPE above 100 J/kg?",
+            "No"
+          ]
+        ],
+        "leaf": "Score at the end: +0.06, slightly toward rain",
+        "rows": [
+          [
+            "Start (how often it rained in the training data)",
+            14.9
+          ],
+          [
+            "1 tree",
+            15.7
+          ],
+          [
+            "5 trees",
+            21.3
+          ],
+          [
+            "20 trees",
+            28.9
+          ],
+          [
+            "40 trees",
+            36.1
+          ],
+          [
+            "80 trees",
+            42.7
+          ],
+          [
+            "After calibration",
+            42.9
+          ]
+        ]
+      },
+      "net": {
+        "title": "Inside the r5.5 network",
+        "steps": [
+          [
+            "Inputs",
+            "40 values, plus 6 flags for values that are missing"
+          ],
+          [
+            "First layer",
+            "Mixes the 46 numbers into 64 features."
+          ],
+          [
+            "Residual block",
+            "Passes the features through two more layers and adds the result back to the original 64."
+          ],
+          [
+            "Four periods",
+            "Starts from the 3-hour value, then adds an amount above zero for 6, 12, and 24 hours in turn."
+          ],
+          [
+            "Chance of rain",
+            "Calibrates the values and converts them to 0–100%."
+          ]
+        ]
+      },
+      "weights": {
+        "title": "Weights r5.0 gives each model",
+        "caption": "These multiply log odds, so they do not add up to exactly 1.",
+        "head": [
+          "Period",
+          "Regional MOS",
+          "r5.4 trees",
+          "r5.5 network"
+        ],
+        "rows": [
+          [
+            "3 hours",
+            "0.17",
+            "0.48",
+            "0.39"
+          ],
+          [
+            "6 hours",
+            "0.17",
+            "0.46",
+            "0.40"
+          ],
+          [
+            "12 hours",
+            "0.19",
+            "0.44",
+            "0.41"
+          ],
+          [
+            "24 hours",
+            "0.20",
+            "0.47",
+            "0.38"
+          ]
+        ]
+      }
+    },
+    "modelsLink": "Read about all 29 models and how they learn"
   },
   "ko": {
     "name": "기상대",
@@ -996,7 +1431,7 @@
         "items": [
           [
             "r4.0 기본",
-            "여러 예보 모델의 예보와 가까운 공항의 지난 6시간 관측을 함께 봅니다."
+            "여러 예보 모델의 예보와 가까운 공항의 최근 관측을 함께 봅니다."
           ],
           [
             "r4.1–r4.5 보정",
@@ -1008,7 +1443,7 @@
           ],
           [
             "r4.7 기기 기압",
-            "공항의 기압 변화에 내 기기의 기압 변화를 더합니다."
+            "공항의 기압 변화에 내 기기의 기압 변화를 섞습니다."
           ]
         ]
       },
@@ -1027,7 +1462,7 @@
           ],
           [
             "r5.0 MetaStacker",
-            "MOS와 지역별 예보, 위의 두 모델을 합칩니다."
+            "지역별로 맞춘 MOS와 위의 두 모델을 합칩니다."
           ],
           [
             "r5.1–r5.3 상황별 조합",
@@ -1055,7 +1490,442 @@
         "위치에 따라 한국, 일본, 프랑스, 캐나다, 호주, 영국 기상 당국의 모델 중 하나를 더합니다."
       ]
     ],
-    "modelsNote": "r4와 r5는 시험 모델이며, 설정에서 ‘MOS 시험 모델 비교’를 켜야 계산합니다. 자료가 부족한 곳에서는 값을 내지 못할 수 있습니다. 번호가 높다고 더 정확하다는 뜻은 아닙니다. Apple Intelligence는 날씨 브리핑의 문장을 쓸 뿐, 강수 확률을 계산하지 않습니다."
+    "modelsNote": "r4와 r5는 시험 모델이며, 설정에서 ‘MOS 시험 모델 비교’를 켜야 계산합니다. 자료가 부족한 곳에서는 값을 내지 못할 수 있습니다. 번호가 높다고 더 정확하다는 뜻은 아닙니다. Apple Intelligence는 날씨 브리핑의 문장을 쓸 뿐, 강수 확률을 계산하지 않습니다.",
+    "modelsPage": {
+      "title": "29가지 예측 모델, 하나씩",
+      "description": "기상대 앱이 비 올 확률을 계산하는 29가지 모델의 원리. 기압과 예보를 섞는 모델, 관측 기록으로 학습한 MOS, 결정 트리와 신경망, 스태킹을 쉬운 말로 설명합니다.",
+      "intro": "기상대는 처음에 기본 모델 r2.1을 쓰고, 나머지 28가지를 함께 계산해 비교할 수 있습니다. 이 페이지에서는 각 모델이 무엇을 보고 어떻게 확률을 내는지 설명합니다. 기계학습 모델은 원리부터 적었습니다.",
+      "contents": "차례",
+      "sections": [
+        {
+          "id": "basics",
+          "nav": "모든 모델의 공통점",
+          "title": "모든 모델의 공통점",
+          "body": [
+            "29가지 모델은 모두 같은 질문에 답합니다. “앞으로 3시간, 6시간, 12시간, 24시간 안에 비가 한 번이라도 올까?” 여기서 비는 어느 한 시간이라도 0.1mm 이상 내리는 경우를 말합니다.",
+            "여러 근거를 합칠 때는 확률을 그대로 평균하지 않고 ‘로그 오즈’로 바꿔서 더합니다. 비가 올 확률을 안 올 확률로 나눈 뒤 로그를 취한 값입니다. 50%는 0이 되고, 비 쪽 근거는 더하기, 맑음 쪽 근거는 빼기가 됩니다. 더한 값은 마지막에 다시 0~100%로 바꿉니다.",
+            "기간이 지나면 실제 날씨와 견주어 점수를 매깁니다. 예측 확률과 결과(비가 오면 1, 안 오면 0)의 차이를 제곱해 평균한 브라이어 점수이고, 0에 가까울수록 잘 맞은 것입니다."
+          ]
+        },
+        {
+          "id": "blends",
+          "nav": "기압과 예보를 섞는 모델 r2.1–r3.5",
+          "tag": "r2.1–r3.5 · 15가지",
+          "title": "기압과 예보를 섞는 모델",
+          "body": [
+            "사람이 정한 규칙과 비율로 근거를 섞는 모델입니다. 대부분 바로 앞 버전에 한 가지를 더한 것이라, 두 버전을 비교하면 그 한 가지가 우리 지역에서 도움이 되는지 알 수 있습니다."
+          ],
+          "items": [
+            [
+              "r2.1",
+              "기본",
+              [
+                "세 가지 확률을 따로 구해 섞습니다. 첫째는 기압입니다. 해면기압이 990hPa이면 75%, 1010hPa이면 40%, 1030hPa이면 10%에서 시작해, 3시간 동안 기압이 떨어지면 올리고 오르면 내립니다. 건조한 기후나 건기에는 낮추고, 공기가 습하면 높입니다.",
+                "둘째는 이 지역에서 같은 달, 같은 시간대에 비가 왔던 비율이고, 셋째는 날씨 예보의 강수 확률입니다. 기압 25%, 지역 기록 10%, 예보 65%로 섞습니다. 예보를 받을 수 없으면 기압 60%, 지역 기록 40%로 계산합니다. 열대에서는 기압만으로 비를 짐작하기 어려워 기압의 비중을 절반으로 줄입니다."
+              ]
+            ],
+            [
+              "r2.2",
+              "바람(모델)",
+              [
+                "r2.1에 예보 모델의 바람을 더합니다. 이 지역에서 지금 풍향일 때 비가 더 잦았는지 보고, 기압이 떨어지면서 바람이 반시계 방향으로 돌면 확률을 올립니다. 기압이 오르면서 시계 방향으로 돌면 내립니다(남반구에서는 방향이 반대입니다). 전선이 다가오고 지나갈 때 흔히 나타나는 변화입니다."
+              ]
+            ],
+            [
+              "r2.3",
+              "바람(관측)",
+              [
+                "계산은 r2.2와 같습니다. 바람만 25km 안의 공항에서 실제로 잰 값을 먼저 쓰고, 없으면 예보 모델의 바람을 씁니다."
+              ]
+            ],
+            [
+              "r2.4",
+              "기압 신호",
+              [
+                "기압이 거의 움직이지 않으면 기압으로 알 수 있는 것이 적습니다. 3시간 변화가 1hPa 이하이면 기압 비중을 원래의 4분의 1로 줄이고 예보에 넘깁니다. 변화가 3hPa에 가까워질수록 원래 비중으로 돌아갑니다."
+              ]
+            ],
+            [
+              "r2.5",
+              "기간 확률",
+              [
+                "앞 버전들은 기간 안에서 가장 높은 시간별 확률을 그대로 썼습니다. r2.5는 ‘한 번이라도 비가 올 확률’을 계산합니다. 비는 몇 시간씩 이어지는 일이 많아 3시간을 한 덩어리로 봅니다. 예를 들어 6시간 내내 시간당 30%이면, 예전 방식은 30%이고 r2.5는 약 51%입니다."
+              ]
+            ],
+            [
+              "r2.6",
+              "주변 기압",
+              [
+                "이동 중이거나 기록이 끊겨 이 기기의 기압을 쓸 수 없을 때, 가까이 있는 내 다른 기기나 공항의 기압을 대신 씁니다. 직접 잰 값이 아니므로 기압 비중을 내 기기는 75%, 공항은 50%로 줄입니다."
+              ]
+            ],
+            [
+              "r2.7",
+              "레이더",
+              [
+                "기상 레이더에서 주변의 비 구역과 다가오는 속도를 읽어 3시간 확률에 35%, 6시간 확률에 15%를 섞습니다. 지금 이 자리에 비가 잡히면 두 기간의 확률을 80% 아래로 내리지 않습니다. 40분이 지난 영상은 쓰지 않습니다."
+              ]
+            ],
+            [
+              "r2.8",
+              "예보 나이",
+              [
+                "받은 지 오래된 예보는 덜 믿습니다. 3시간까지는 그대로 쓰고, 그 뒤로 비중을 줄여 12시간이 지나면 40%만 남깁니다. 줄인 만큼은 지금 재고 있는 기압에 넘깁니다."
+              ]
+            ],
+            [
+              "r2.9",
+              "지역 기압 규칙",
+              [
+                "같은 1010hPa이라도 바닷가와 내륙, 여름과 겨울에 뜻이 다릅니다. 이 지역의 20년치 재분석 자료에서 계절과 기압, 기압 변화가 비슷했던 때를 찾아 실제로 비가 온 비율을 씁니다. 사례가 적으면 r2.1의 일반 규칙 쪽으로 당깁니다."
+              ]
+            ],
+            [
+              "r3.0",
+              "여러 모델",
+              [
+                "ECMWF, GFS, ICON과 지역 모델 하나를 더해 네 모델 가운데 몇 개가 비를 예보하는지 봅니다. 의견이 갈리면 예보 쪽 비중을 최대 40% 줄입니다. 소나기는 모델이 위치를 자주 놓치므로, 대기가 불안정하면(CAPE 500J/kg 이상) 비를 예보한 모델이 없어도 이 요소에 15~40%의 가능성을 남깁니다."
+              ]
+            ],
+            [
+              "r3.1",
+              "학습 가중치",
+              [
+                "r3.0의 근거별 비중을 내 기록으로 조정합니다. 200km 안에서 나온 예측과 실제 결과를 로지스틱 회귀로 맞춥니다. 기록이 적을 때는 원래 비중에 가깝게 묶어 두고, 쌓일수록 기록을 따라갑니다. 서로 다른 날이 7일 이상이고 비가 온 때와 안 온 때가 고루 있어야 시작합니다."
+              ]
+            ],
+            [
+              "r3.2",
+              "확률 보정",
+              [
+                "r3.1이 60%라고 했을 때 실제로도 60%쯤 비가 왔는지 확인하고, 어긋난 만큼 확률을 고칩니다. 확률의 순서는 바꾸지 않습니다. 기록이 적으면 조금만 고칩니다."
+              ]
+            ],
+            [
+              "r3.3",
+              "시간대 보정",
+              [
+                "r3.0에서 갈라져 나온 모델로, 학습은 하지 않습니다. 지역 기압 규칙과 지역 강수 기록은 같은 계절 정보를 두 번 셀 수 있습니다. 그래서 강수 기록은 따로 섞지 않고, 한 달 평균보다 지금 시간대에 비가 잦은지만 반영합니다."
+              ]
+            ],
+            [
+              "r3.4",
+              "기압 흐름",
+              [
+                "r3.3에 주변 관측소의 움직임을 더합니다. 기압이 급변한 곳이나 전선, 기압이 크게 떨어지는 지역이 기간 안에 이곳에 닿을 것 같으면 확률을 올립니다. 올리는 폭은 아직 관측 자료로 맞춘 값이 아니라 시험 삼아 정한 값입니다."
+              ]
+            ],
+            [
+              "r3.5",
+              "지상 일기도",
+              [
+                "주변 관측으로 그린 일기도에서 이곳의 자리를 읽습니다. 기압골이나 바람이 모이는 곳, 전선 앞쪽이면 확률을 올리고 기압 마루 아래면 내립니다. 얼마나 바꿀지는 북반구 17개 지역의 공항 관측 120만 건으로 정했습니다. 적도에 가까울수록 효과를 줄입니다.",
+                "MOS나 r5 모델을 골랐는데 자료가 부족해 값이 나오지 않으면, 화면에는 r3.5의 값을 대신 보여줍니다."
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "principles",
+          "nav": "기계학습의 원리",
+          "title": "기계학습의 원리",
+          "body": [
+            "r4와 r5 모델은 규칙을 사람이 정하지 않습니다. 과거의 예보와 관측을 보여주고 “이런 상황에서 실제로 비가 왔는가”를 맞히게 해서, 컴퓨터가 규칙을 스스로 찾게 합니다. 앱에는 학습이 끝난 결과가 들어 있고, 기기에서는 계산만 합니다. 쓰인 방법은 네 가지입니다."
+          ],
+          "topics": [
+            {
+              "id": "trees",
+              "title": "결정 트리와 부스팅",
+              "body": [
+                "결정 트리는 예, 아니요로 답하는 질문을 이어 놓은 것입니다. 질문을 따라 내려가면 끝에 작은 점수가 있습니다. 비 쪽이면 더하기, 맑음 쪽이면 빼기입니다. 어떤 질문을 어떤 순서로 할지, 기준을 몇으로 할지는 학습으로 정합니다.",
+                "트리 하나로는 거친 답밖에 나오지 않습니다. 그래서 두 번째 트리는 첫 번째가 틀린 만큼을 맞히도록 만들고, 세 번째는 그래도 남은 오차를 맞히도록 만듭니다. 이렇게 작은 트리를 차례로 더해 가는 방법을 그래디언트 부스팅이라고 합니다. r4.0은 기간마다 트리 80개, r5.4는 100개를 더합니다.",
+                "이름의 Hist는 히스토그램입니다. 숫자를 하나하나 비교하는 대신 구간으로 묶어 기준을 찾기 때문에 자료가 많아도 빨리 학습할 수 있습니다. 값이 빠졌을 때 어느 쪽으로 갈지도 함께 배우므로, 일부 자료가 없어도 계산할 수 있습니다."
+              ],
+              "figure": "boost"
+            },
+            {
+              "id": "network",
+              "title": "신경망",
+              "body": [
+                "신경망은 입력값에 가중치를 곱해 더하고, 그 결과를 구부리는 계산을 여러 층 반복합니다. 트리가 기준값에서 뚝 끊어 판단한다면, 신경망은 값이 조금 변할 때 답도 매끄럽게 변합니다. 두 방법은 틀리는 상황이 서로 달라서 함께 쓰면 도움이 될 수 있습니다.",
+                "학습할 때는 과거 사례의 확률을 계산해 실제 결과와 비교하고, 오차가 줄어드는 쪽으로 가중치를 아주 조금씩 고칩니다. 이 과정을 학습 자료 전체에 대해 12번 되풀이했습니다. 앱에 든 신경망은 조정된 숫자가 11,844개뿐인 작은 모델이라 기기에서 바로 계산할 수 있습니다."
+              ],
+              "figure": "net"
+            },
+            {
+              "id": "stacking",
+              "title": "스태킹",
+              "body": [
+                "스태킹은 여러 모델의 답을 다시 하나의 모델로 합치는 방법입니다. 단순 평균과 달리, 어떤 모델을 얼마나 믿을지를 과거 결과로 정합니다. 이 앱에서는 각 모델의 로그 오즈에 가중치를 곱해 더합니다. 이름에 MetaStacker가 붙은 모델이 이 방법을 씁니다.",
+                "합친 뒤에는 순서를 확인합니다. 6시간 안에 비가 올 확률이 3시간 안에 올 확률보다 낮을 수는 없습니다. 순서가 뒤집히면 해당 기간들의 값을 평균으로 맞춥니다."
+              ]
+            },
+            {
+              "id": "calibration",
+              "title": "확률 보정",
+              "body": [
+                "비를 잘 가려내는 모델도 70%라고 한 날의 실제 비율은 60%일 수 있습니다. 그래서 학습 기간의 마지막 60일은 학습에 쓰지 않고 따로 남겨 두었다가, 예측 확률과 실제 비율이 맞도록 고치는 데 씁니다. 스스로 본 적 없는 자료로 고쳐야 지나친 자신감을 바로잡을 수 있습니다."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mos",
+          "nav": "관측 기록으로 학습한 MOS r4.0–r4.7",
+          "tag": "r4.0–r4.7 · 8가지 · 시험",
+          "title": "관측 기록으로 학습한 MOS",
+          "body": [
+            "MOS(Model Output Statistics)는 예보 모델의 과거 예보와 실제 관측을 견주어 예보의 버릇을 바로잡는 방법으로, 기상 분야에서 오래 써 왔습니다. 예를 들어 어떤 모델이 약한 비를 자주 과하게 예보한다면, 그 모델 혼자 0.2mm를 예보했을 때는 확률을 덜 올립니다.",
+            "r4.0이 기본이고 r4.1부터 r4.5까지는 내 주변에 쌓인 결과로 r4.0을 고친 것입니다. 그래서 r4.1부터 r4.5까지는 기록이 충분히 쌓일 때까지 값이 나오지 않습니다."
+          ],
+          "items": [
+            [
+              "r4.0",
+              "MOS 기본",
+              [
+                "전 세계 관측소 1,810곳의 기록으로 학습한 결정 트리 80개를 기간마다 하나씩, 모두 네 벌 씁니다. 입력은 여덟 가지입니다. ECMWF, GFS, ICON, AIFS가 예보한 강수량과 대기 불안정도(CAPE), 그리고 10km 안 공항에서 잰 지금의 비, 기온과 이슬점의 차이, 3시간 기압 변화입니다.",
+                "가까운 공항이 없으면 예보와 기후대, 계절, 시간대만으로 학습한 다른 트리로 바꿔 계산합니다. AIFS 예보가 없을 때 쓰는 트리도 따로 있습니다. 예보 모델이 두 개 이상 있어야 값을 냅니다."
+              ]
+            ],
+            [
+              "r4.1",
+              "MOS 확률 보정",
+              [
+                "200km 안에서 r4.0이 낸 확률과 실제 결과를 비교해, 이 지역에서 높거나 낮게 치우친 만큼을 고칩니다. r3.2와 같은 방법입니다."
+              ]
+            ],
+            [
+              "r4.2",
+              "MOS·r3.5 섞기",
+              [
+                "r4.0과 r3.5를 섞습니다. 두 모델이 같은 때 낸 예측을 견주어 오차가 가장 작아지는 비율을 찾습니다. 기록이 적을수록 반반에 가깝습니다."
+              ]
+            ],
+            [
+              "r4.3",
+              "MOS 상황별 보정",
+              [
+                "상황을 나눠 따로 보정합니다. 최근 6시간 사이에 예보가 비 쪽으로 바뀌었는지, 맑음 쪽으로 바뀌었는지, 그대로인지와 지금 기압이 평소보다 낮은지, 높은지, 비슷한지를 함께 봅니다. 상황마다 기록이 따로 쌓여야 하므로 값이 나오기까지 오래 걸립니다."
+              ]
+            ],
+            [
+              "r4.4",
+              "MOS 지역·시간대 가중치",
+              [
+                "50km 안에서 하루를 네 시간대로 나누고, 시간대마다 어느 예보 모델이 잘 맞았는지 배웁니다. 잘 맞은 모델의 의견은 최대 2배, 덜 맞은 모델은 절반까지 반영해 r4.0의 확률을 조금 옮깁니다."
+              ]
+            ],
+            [
+              "r4.5",
+              "MOS 기기 기압",
+              [
+                "내 기기의 기압으로 낸 확률 쪽으로 r4.0을 당깁니다. 당기는 정도는 과거에 그렇게 했을 때 오차가 줄었는지를 보고 정하며, 35%를 넘지 않습니다. 도움이 되지 않았다면 0%입니다."
+              ]
+            ],
+            [
+              "r4.6",
+              "MOS 지형별 공항",
+              [
+                "공항 하나 대신 여러 공항의 관측을 모아 씁니다. 비는 산에서 조금만 떨어져도 달라지므로 가까운 곳만 보고, 기압은 넓게 봅니다. 산악에서는 비 5km, 기압 변화 50km까지, 해안에서는 10km와 100km까지, 내륙에서는 15km와 150km까지입니다. 요소마다 최대 5곳을 쓰고, 가깝고 높이가 비슷하고 최근에 잰 곳일수록 크게 반영합니다."
+              ]
+            ],
+            [
+              "r4.7",
+              "MOS 공항·기기 기압",
+              [
+                "r4.6에서 공항의 3시간 기압 변화에 내 기기가 잰 변화를 최대 35% 섞습니다. 최근 5분 안의 품질 좋은 기록이 있고 공항과의 차이가 3hPa 이내일 때만 섞습니다."
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "device",
+          "nav": "기계학습 모델과 그 조합 r5.0–r5.5",
+          "tag": "r5.0–r5.5 · 6가지 · 시험",
+          "title": "기계학습 모델과 그 조합",
+          "body": [
+            "확률을 직접 계산하는 두 모델(r5.4, r5.5)과, 여러 모델을 합치는 네 모델(r5.0~r5.3)입니다. 합치는 모델을 이해하려면 앞의 둘을 먼저 보는 편이 쉬워 그 순서로 적었습니다."
+          ],
+          "items": [
+            [
+              "r5.4",
+              "HistGBDT",
+              [
+                "부스팅으로 만든 결정 트리 100개를 기간마다 따로 씁니다. r4.0과 원리는 같지만 입력이 8가지에서 40가지로 늘고, 트리 하나가 나눌 수 있는 갈래도 15개에서 31개로 늘었습니다.",
+                "입력에는 네 예보 모델의 기간별 강수량과 모델끼리의 차이, CAPE, 공항에서 잰 비와 기압 변화, 습한 정도와 바람이 들어갑니다. 기후대와 계절, 시간대, 고도, 해안까지의 거리, 주변 지형의 높낮이, 평소 강수량도 함께 봅니다. 네 기간을 따로 계산하므로 드물게 긴 기간의 확률이 짧은 기간보다 낮게 나올 수 있습니다."
+              ]
+            ],
+            [
+              "r5.5",
+              "MT-MonoResNet",
+              [
+                "이름에 구조가 들어 있습니다. MT(multi-task)는 신경망 하나가 네 기간을 함께 푼다는 뜻입니다. 3시간 예측에서 배운 것을 24시간 예측에도 쓸 수 있습니다. ResNet은 앞 층의 값을 뒤에 그대로 더해 주는 구조로, 층을 쌓아도 처음 정보가 사라지지 않게 합니다.",
+                "Mono(monotonic)는 순서를 지킨다는 뜻입니다. 3시간 값을 먼저 구하고 6, 12, 24시간은 앞 값에 0보다 큰 양을 더해서 만듭니다. 그래서 긴 기간의 확률이 짧은 기간보다 낮게 나오는 일이 구조상 생기지 않습니다. 입력은 r5.4와 같은 40가지이고, 빠진 값은 학습 자료의 중간값으로 채웁니다. 중요한 여섯 가지는 값이 빠졌다는 사실도 함께 알려줍니다."
+              ]
+            ],
+            [
+              "r5.0",
+              "MetaStacker v2",
+              [
+                "지역별로 맞춘 MOS와 r5.4, r5.5를 스태킹으로 합칩니다. 지역별 MOS는 전 세계용 r4.0과 기후대별 MOS, 권역별 MOS를 섞은 것입니다. 학습 결과 r4.0을 직접 더하는 가중치는 0이 되었고, 지역별 MOS를 통해서만 반영됩니다. 아래 표는 앱에 든 실제 가중치입니다."
+              ],
+              "weights"
+            ],
+            [
+              "r5.1",
+              "비공항 MetaStacker",
+              [
+                "근처에 공항이 없는 곳을 위한 조합입니다. 공항 관측 7가지를 처음부터 빼고 예보와 지형, 기후 등 33가지로만 학습한 MOS와 결정 트리, 신경망을 합칩니다. 가중치는 트리가 0.46~0.52, 신경망이 0.39~0.43, MOS가 0.14~0.17입니다.",
+                "예보 자료가 일부 빠지면 12시간 확률은 공항 없이 학습한 MOS의 값을 그대로 쓰고, 다른 기간은 그 값과 순서가 맞도록 조정합니다."
+              ]
+            ],
+            [
+              "r5.2",
+              "기후·지역·지형 MetaStacker",
+              [
+                "여섯 가지 답을 합칩니다. 전 세계 MOS, 기후대별 MOS(5가지), 권역별 MOS(10곳), 지형별 MOS(산악·해안·내륙), 결정 트리, 신경망입니다. 기본 가중치는 트리와 신경망, 권역별 MOS가 대부분을 차지합니다.",
+                "여기에 이곳의 기후대와 권역, 지형에 맞춘 조정값을 더합니다. 관측소가 10곳보다 적거나 사례가 5,000건보다 적은 분류에는 조정값을 쓰지 않고 기본 가중치를 그대로 씁니다. 적은 자료에 지나치게 맞추지 않기 위해서입니다."
+              ]
+            ],
+            [
+              "r5.3",
+              "해양·섬 MetaStacker",
+              [
+                "r5.2에 바다의 영향을 더한 모델입니다. 해안과 열대 자료로 따로 학습한 결정 트리 90개를 일곱 번째 답으로 넣습니다. 이 트리는 해안에서 25km 안이거나 열대 기후일 때 쓰고, 다른 곳에서는 일반 트리로 대신합니다.",
+                "해안까지의 거리도 2km 이내, 25km 이내, 그보다 먼 곳으로 나누고 기후대와 짝지어 조정합니다. 같은 바닷가라도 열대의 섬과 추운 지역의 해안은 비가 오는 방식이 다르기 때문입니다."
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "training",
+          "nav": "학습 자료와 한계",
+          "title": "학습 자료와 한계",
+          "body": [
+            "기계학습 모델은 2024년 3월부터 2026년 11월까지의 과거 예보와 지상 관측으로 학습했습니다. r5.4와 r5.5는 이 가운데 60만 건으로 학습하고, 마지막 60일에서 고른 15만 건으로 확률을 보정했습니다. 앱을 쓰는 동안 이 모델들이 스스로 바뀌지는 않습니다. 내 기록으로 조정되는 것은 r3.1, r3.2와 r4.1~r4.5뿐이고, 그 계산도 기기 안에서 합니다.",
+            "구조가 복잡하거나 번호가 높다고 더 정확하다는 뜻은 아닙니다. 학습 자료에 드문 지역이나 날씨에서는 단순한 모델이 나을 수도 있습니다. 앱의 비교 화면에서 14일 이상, 판정 50건 이상을 모은 뒤 고르는 것을 권합니다.",
+            "r4와 r5는 설정에서 ‘MOS 시험 모델 비교’를 켜야 계산합니다. 켜면 소수점 둘째 자리로 반올림한 좌표로 Open-Meteo에 과거 예보 자료를 추가로 요청합니다."
+          ]
+        }
+      ],
+      "boost": {
+        "title": "예시: 결정 트리 80개가 확률을 만드는 과정",
+        "caption": "앱에 든 r4.0의 3시간 모델로 실제 계산한 값입니다. 지금은 비가 오지 않고, 3시간 강수량을 ECMWF는 1.2mm, AIFS는 0.8mm, GFS는 0.4mm, ICON은 0mm로 예보한 상황을 가정했습니다. 기온과 이슬점의 차이는 3°C, 3시간 기압 변화는 −1.5hPa, CAPE는 50J/kg입니다.",
+        "treeTitle": "첫 번째 트리의 질문",
+        "sumTitle": "트리를 더할 때마다 바뀌는 확률",
+        "questions": [
+          [
+            "지금 공항에 비가 오나?",
+            "아니요"
+          ],
+          [
+            "ECMWF가 0.1mm 이상 예보했나?",
+            "예"
+          ],
+          [
+            "ICON이 0.1mm 이상 예보했나?",
+            "아니요"
+          ],
+          [
+            "CAPE가 100J/kg을 넘나?",
+            "아니요"
+          ]
+        ],
+        "leaf": "끝에 있는 점수: +0.06 (비 쪽으로 조금)",
+        "rows": [
+          [
+            "시작 (학습 자료에서 비가 온 비율)",
+            14.9
+          ],
+          [
+            "트리 1개",
+            15.7
+          ],
+          [
+            "트리 5개",
+            21.3
+          ],
+          [
+            "트리 20개",
+            28.9
+          ],
+          [
+            "트리 40개",
+            36.1
+          ],
+          [
+            "트리 80개",
+            42.7
+          ],
+          [
+            "보정한 뒤",
+            42.9
+          ]
+        ]
+      },
+      "net": {
+        "title": "r5.5 신경망의 계산 순서",
+        "steps": [
+          [
+            "입력",
+            "값 40가지와, 빠진 값이 있는지 알리는 표시 6가지"
+          ],
+          [
+            "첫 번째 층",
+            "46개 값을 섞어 특징 64개로 바꿉니다."
+          ],
+          [
+            "잔차 블록",
+            "두 층을 더 거친 결과를 앞의 64개 특징에 더합니다."
+          ],
+          [
+            "네 기간의 값",
+            "3시간 값에서 시작해 6, 12, 24시간은 0보다 큰 양을 차례로 더합니다."
+          ],
+          [
+            "확률",
+            "보정한 뒤 0~100%로 바꿉니다."
+          ]
+        ]
+      },
+      "weights": {
+        "title": "r5.0이 각 모델에 주는 가중치",
+        "caption": "로그 오즈에 곱하는 값이라 합이 정확히 1이 되지는 않습니다.",
+        "head": [
+          "기간",
+          "지역별 MOS",
+          "r5.4 트리",
+          "r5.5 신경망"
+        ],
+        "rows": [
+          [
+            "3시간",
+            "0.17",
+            "0.48",
+            "0.39"
+          ],
+          [
+            "6시간",
+            "0.17",
+            "0.46",
+            "0.40"
+          ],
+          [
+            "12시간",
+            "0.19",
+            "0.44",
+            "0.41"
+          ],
+          [
+            "24시간",
+            "0.20",
+            "0.47",
+            "0.38"
+          ]
+        ]
+      }
+    },
+    "modelsLink": "29가지 모델과 기계학습 원리 자세히 보기"
   },
   "screens": [
     {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the bilingual home, privacy, and support pages and the sitemap. No runtime framework or dependencies."""
+"""Generate the bilingual home, models, privacy, and support pages and the sitemap. No runtime framework or dependencies."""
 import json
 import hashlib
 from html import escape
@@ -11,7 +11,7 @@ BASE = 'https://fortranmentis.github.io/pocket_weather_station_hp/'
 REPO = 'https://github.com/fortranmentis/pocket_weather_station_hp'
 STYLE_VERSION = hashlib.sha256((ROOT / 'assets/style.css').read_bytes()).hexdigest()[:12]
 SCRIPT_VERSION = hashlib.sha256((ROOT / 'assets/app.js').read_bytes()).hexdigest()[:12]
-PAGES = ('', 'privacy/', 'support/')
+PAGES = ('', 'models/', 'privacy/', 'support/')
 
 def e(value):
     return escape(str(value), quote=True)
@@ -99,7 +99,7 @@ def build(lang):
     gallery = ''.join(f'''<article class="gallery-card" data-group="{s['group']}"><button class="gallery-image" type="button" data-screen="{s['id']}" aria-haspopup="dialog" aria-label="{e(c['openImage'])}: {e(s[lang])}">{img(s['id'])}<span class="zoom-plus" aria-hidden="true">+</span></button><span class="screen-index">{i+1:02d} / 14</span><h3>{e(s[lang])}</h3><p>{e(s[lang+'Body'])}</p></article>''' for i,s in enumerate(DATA['screens']))
     pairs = lambda rows: ''.join(f'<div><dt>{e(t)}</dt><dd>{e(b)}</dd></div>' for t,b in rows)
     families = ''.join(f'<article class="model-family"><p class="eyebrow">{e(x["tag"])}</p><h4>{e(x["title"])}</h4><p>{e(x["body"])}</p><dl>{pairs(x["items"])}</dl></article>' for x in c['modelFamilies'])
-    models = f'''<div class="models" id="models"><div class="section-heading"><p class="eyebrow">{e(c['modelsEyebrow'])}</p><h3>{lines(c['modelsTitle'])}</h3><p>{e(c['modelsBody'])}</p></div><div class="model-families">{families}</div><div class="model-sources"><h4>{e(c['sourcesTitle'])}</h4><dl>{pairs(c['sources'])}</dl></div><p class="footnote">{e(c['modelsNote'])}</p></div>'''
+    models = f'''<div class="models" id="models"><div class="section-heading"><p class="eyebrow">{e(c['modelsEyebrow'])}</p><h3>{lines(c['modelsTitle'])}</h3><p>{e(c['modelsBody'])}</p></div><div class="model-families">{families}</div><div class="model-sources"><h4>{e(c['sourcesTitle'])}</h4><dl>{pairs(c['sources'])}</dl></div><p class="footnote">{e(c['modelsNote'])}</p><a class="text-link" href="{prefix}{path_of(lang, 'models/')}">{e(c['modelsLink'])}{arrow()}</a></div>'''
     more = ''.join(f'<article><h3>{e(t)}</h3><p>{e(b)}</p></article>' for t,b in c['moreFeatures'])
     privacy = ''.join(f'<article><span class="privacy-symbol" aria-hidden="true">{symbol}</span><h3>{e(t)}</h3><p>{e(b)}</p></article>' for symbol,(t,b) in zip(['◉','⌁','⊕'],c['privacyCards']))
     faqs = ''.join(f'<details><summary>{e(q)}<span aria-hidden="true">+</span></summary><p>{e(a)}</p></details>' for q,a in c['faqs'])
@@ -143,6 +143,44 @@ def build_document(lang, page):
   <main id="main" class="doc section-width"><p class="eyebrow">{e(c['name'])}</p><h1>{e(doc['title'])}</h1>{updated}<p class="doc-intro">{e(doc['intro'])}</p>{contact}{sections}{links}</main>''' + footer(lang, page, prefix) + '\n</body></html>\n'
     write(lang, page, html)
 
+def build_models(lang):
+    c = DATA[lang]
+    m = c['modelsPage']
+    prefix = '../../' if lang == 'ko' else '../'
+    paras = lambda rows: ''.join(f'<p>{e(x)}</p>' for x in rows)
+
+    def boost():
+        f = m['boost']
+        questions = ''.join(f'<li><span>{e(q)}</span><strong>{e(a)}</strong></li>' for q, a in f['questions'])
+        rows = ''.join(f'<div><dt>{e(t)}</dt><dd><span class="bar" style="width:{v}%" aria-hidden="true"></span><b>{v}%</b></dd></div>' for t, v in f['rows'])
+        return f'<figure class="model-figure"><h4>{e(f["title"])}</h4><div class="boost"><div><h5>{e(f["treeTitle"])}</h5><ol class="tree-path">{questions}</ol><p class="tree-leaf">{e(f["leaf"])}</p></div><div><h5>{e(f["sumTitle"])}</h5><dl class="boost-rows">{rows}</dl></div></div><figcaption>{e(f["caption"])}</figcaption></figure>'
+
+    def net():
+        steps = ''.join(f'<li><strong>{e(t)}</strong><span>{e(b)}</span></li>' for t, b in m['net']['steps'])
+        return f'<figure class="model-figure"><h4>{e(m["net"]["title"])}</h4><ol class="net-steps">{steps}</ol></figure>'
+
+    def weights():
+        f = m['weights']
+        head_row = ''.join(f'<th scope="col">{e(x)}</th>' for x in f['head'])
+        body = ''.join(f'<tr><th scope="row">{e(r[0])}</th>{"".join(f"<td>{e(x)}</td>" for x in r[1:])}</tr>' for r in f['rows'])
+        return f'<figure class="model-figure"><h4>{e(f["title"])}</h4><table><thead><tr>{head_row}</tr></thead><tbody>{body}</tbody></table><figcaption>{e(f["caption"])}</figcaption></figure>'
+
+    figures = {'boost': boost, 'net': net, 'weights': weights}
+    contents = sections = ''
+    for s in m['sections']:
+        items = s.get('items', [])
+        links = ''.join(f'<a href="#{v.replace(".", "-")}">{v}</a>' for v in sorted(x[0] for x in items))
+        links += ''.join(f'<a href="#{t["id"]}">{e(t["title"])}</a>' for t in s.get('topics', []))
+        contents += f'<li><a href="#{s["id"]}">{e(s["nav"])}</a>{f"<div>{links}</div>" if links else ""}</li>'
+        tag = f'<p class="eyebrow">{e(s["tag"])}</p>' if 'tag' in s else ''
+        articles = ''.join(f'<article id="{t["id"]}"><h3>{e(t["title"])}</h3>{paras(t["body"])}{figures[t["figure"]]() if "figure" in t else ""}</article>' for t in s.get('topics', []))
+        articles += ''.join(f'<article id="{x[0].replace(".", "-")}"><h3><span>{x[0]}</span> {e(x[1])}</h3>{paras(x[2])}{figures[x[3]]() if len(x) > 3 else ""}</article>' for x in items)
+        sections += f'<section id="{s["id"]}">{tag}<h2>{e(s["title"])}</h2>{paras(s["body"])}{articles}</section>'
+    links = f'<nav class="doc-links" aria-label="{e(c["name"])}"><a class="text-link" href="{prefix}{path_of(lang)}#models">{e(c["home"])}{arrow()}</a><a class="text-link" href="{prefix}{path_of(lang, "support/")}">{e(c["support"])}{arrow()}</a></nav>'
+    html = head(lang, 'models/', f'{m["title"]} — {c["name"]}', m['description'], prefix) + header(lang, 'models/', prefix) + f'''
+  <main id="main" class="doc models-doc section-width"><p class="eyebrow">{e(c['modelsEyebrow'])}</p><h1>{e(m['title'])}</h1><p class="doc-intro">{e(m['intro'])}</p><nav class="model-contents" aria-label="{e(m['contents'])}"><h2>{e(m['contents'])}</h2><ol>{contents}</ol></nav>{sections}{links}</main>''' + footer(lang, 'models/', prefix) + '\n</body></html>\n'
+    write(lang, 'models/', html)
+
 def build_sitemap():
     urls = ''.join(f'\n  <url><loc>{BASE}{path_of(lang, page)}</loc></url>' for page in PAGES for lang in ('en', 'ko'))
     (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}\n</urlset>\n')
@@ -150,6 +188,7 @@ def build_sitemap():
 
 for language in ('en','ko'):
     build(language)
+    build_models(language)
     build_document(language, 'privacy/')
     build_document(language, 'support/')
 build_sitemap()

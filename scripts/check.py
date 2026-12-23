@@ -34,7 +34,7 @@ class Page(HTMLParser):
             assert 'alt' in attrs, f'{self.path}: image without alt'
 
 homes = (ROOT / 'index.html', ROOT / 'ko/index.html')
-documents = tuple(ROOT / lang / page / 'index.html' for lang in ('', 'ko') for page in ('privacy', 'support'))
+documents = tuple(ROOT / lang / page / 'index.html' for lang in ('', 'ko') for page in ('models', 'privacy', 'support'))
 pages = {path: Page(path) for path in homes + documents}
 links = 0
 for path, page in pages.items():
@@ -43,6 +43,8 @@ for path, page in pages.items():
     if path in homes:
         assert sum(attrs.get('class') == 'gallery-card' for _, attrs in page.tags) == 14
         assert sum(attrs.get('role') == 'tabpanel' for _, attrs in page.tags) == 3
+    if path.parent.name == 'models':
+        assert sum(value.startswith(('r2-', 'r3-', 'r4-', 'r5-')) for value in page.ids) == 29
     assert sum(tag == 'link' and attrs.get('rel') == 'canonical' for tag, attrs in page.tags) == 1
     assert sum(tag == 'link' and attrs.get('hreflang') in ('en','ko') for tag, attrs in page.tags) == 2
     for url in page.links:
@@ -77,4 +79,4 @@ for screen in data['screens']:
         assert image.stat().st_size > 1000
 assert (ROOT / 'assets/social-preview.jpg').stat().st_size > 1000
 assert (ROOT / '.nojekyll').exists()
-print(f'PASS: 2 languages, 2 home pages with 28 gallery entries and 6 app panels, 4 privacy/support pages, sitemap, {links} local asset/link references, 28 screenshot files, ARIA references and SEO metadata.')
+print(f'PASS: 2 languages, 2 home pages with 28 gallery entries and 6 app panels, 2 models pages, 4 privacy/support pages, sitemap, {links} local asset/link references, 28 screenshot files, ARIA references and SEO metadata.')
