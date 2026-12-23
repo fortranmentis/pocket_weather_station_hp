@@ -183,7 +183,7 @@
     "weightNote": "Default weights when all three inputs are available. The blend changes when data is missing. Percentages describe the blend, not forecast accuracy.",
     "compareTag": "PREDICTIONS VS. OUTCOMES",
     "compareTitle": "See whether\nthe forecast was right.",
-    "compareBody": "The app saves predictions from 15 methods at the same moment, then checks them against what actually happened. See which method has worked best where you are, in scores and charts, and choose the one to show.",
+    "compareBody": "The app saves predictions from 15 models at the same moment, or up to 29 with the trial models on, then checks them against what actually happened. See which has worked best where you are, in scores and charts, and choose the one to show.",
     "compareNote": "Screens show illustrative data. Comparison scores are examples and do not demonstrate real-world forecast improvement.",
     "compareLink": "Look at the comparison",
     "galleryEyebrow": "SCREEN BY SCREEN",
@@ -428,7 +428,105 @@
         "Backup and restore",
         "Move observations, predictions, symptoms, and hikes to a new device with a single backup file."
       ]
-    ]
+    ],
+    "modelsEyebrow": "PREDICTION MODELS",
+    "modelsTitle": "One default model,\n28 more to compare.",
+    "modelsBody": "The app starts with r2.1, the default blend of the three sources above. The others can be calculated at the same moment for comparison, and you can choose any of them for your screen. Rain chances are always calculated on your device, from the data it downloads.",
+    "modelFamilies": [
+      {
+        "tag": "r2.1–r3.5 · 15 MODELS",
+        "title": "Pressure and forecast blends",
+        "body": "These start from the default model, then add a source or change how the sources are combined.",
+        "items": [
+          [
+            "r2.1 Default",
+            "Blends pressure change on your device, local rain history, and a weather forecast."
+          ],
+          [
+            "r2.7 Radar",
+            "Adds nearby rain and its approach speed to the 3- and 6-hour chances."
+          ],
+          [
+            "r3.0 Multiple models",
+            "Looks at how closely ECMWF, GFS, ICON, and a regional model agree."
+          ],
+          [
+            "r3.1 Learned weights",
+            "Adjusts the blend using prediction results collected on your device."
+          ],
+          [
+            "r3.5 Surface map",
+            "Finds troughs and fronts on a map drawn from nearby observations."
+          ]
+        ]
+      },
+      {
+        "tag": "r4.0–r4.7 · 8 MODELS · TRIAL",
+        "title": "MOS, trained on observations",
+        "body": "Model output statistics compare past forecasts with what stations observed, and learn to correct the forecast models’ usual errors. Trained on records from 1,810 stations worldwide.",
+        "items": [
+          [
+            "r4.0 Base",
+            "Combines several forecast models with the last six hours at a nearby airport."
+          ],
+          [
+            "r4.1–r4.5 Adjusted",
+            "Adjust the chances or model weights once enough results build up near you."
+          ],
+          [
+            "r4.6 Airports by terrain",
+            "Picks airport observations within a distance that suits the terrain."
+          ],
+          [
+            "r4.7 Device pressure",
+            "Adds your device’s pressure change to the change at airports."
+          ]
+        ]
+      },
+      {
+        "tag": "r5.0–r5.5 · 6 MODELS · TRIAL",
+        "title": "Machine learning, combined",
+        "body": "Decision trees and a small neural network each calculate a chance of rain, and further models combine the results.",
+        "items": [
+          [
+            "r5.4 HistGBDT",
+            "Builds up a chance of rain from a series of decision trees."
+          ],
+          [
+            "r5.5 MT-MonoResNet",
+            "One neural network predicts 3, 6, 12, and 24 hours together. Its chances never drop as the period gets longer."
+          ],
+          [
+            "r5.0 MetaStacker",
+            "Combines MOS, regional forecasts, and the two models above."
+          ],
+          [
+            "r5.1–r5.3 By setting",
+            "Combinations for places far from airports, for climate and terrain, and for islands and coasts."
+          ]
+        ]
+      }
+    ],
+    "sourcesTitle": "Forecast data behind the models",
+    "sources": [
+      [
+        "Apple Weather",
+        "The default model’s rain forecast, with Open-Meteo as a fallback."
+      ],
+      [
+        "ECMWF IFS · AIFS",
+        "Forecast models from the European weather centre. AIFS is built with machine learning."
+      ],
+      [
+        "GFS · ICON",
+        "Global forecast models from the US and German weather services."
+      ],
+      [
+        "A regional model",
+        "Depending on where you are, one from Korea, Japan, France, Canada, Australia, or the UK."
+      ]
+    ],
+    "modelsNote": "The r4 and r5 models are trials. They run only when “Compare trial MOS model” is on in Settings, and may give no value where data is limited. A higher number does not mean a more accurate model. Apple Intelligence only writes the weather briefing; it does not calculate the chance of rain."
   },
   "ko": {
     "name": "기상대",
@@ -614,7 +712,7 @@
     "weightNote": "세 자료가 모두 있을 때의 기본 반영 비율입니다. 자료가 부족하면 비율이 달라집니다. 백분율은 각 자료의 반영 비율을 뜻하며, 예측 정확도를 나타내는 수치는 아닙니다.",
     "compareTag": "예측과 실제 결과 비교",
     "compareTitle": "예보가 맞았는지도\n확인할 수 있도록.",
-    "compareBody": "앱은 같은 시점에 15가지 방식으로 계산한 예측을 남겨두었다가, 나중에 실제 날씨와 맞춰봅니다. 우리 지역에서 어떤 방식이 잘 맞았는지 점수와 그래프로 살펴보고, 화면에 쓸 방식을 고를 수 있습니다.",
+    "compareBody": "앱은 같은 시점에 15가지 모델로 계산한 예측을 남겨두었다가, 나중에 실제 날씨와 맞춰봅니다. 시험 모델을 켜면 최대 29가지까지 비교합니다. 우리 지역에서 어떤 모델이 잘 맞았는지 점수와 그래프로 살펴보고, 화면에 쓸 모델을 고를 수 있습니다.",
     "compareNote": "화면의 점수와 그래프는 예시입니다. 실제 환경에서 예측 성능이 좋아졌다는 뜻은 아닙니다.",
     "compareLink": "예측 방식 비교 자세히 보기",
     "galleryEyebrow": "화면으로 살펴보기",
@@ -859,7 +957,105 @@
         "백업과 복원",
         "관측, 예측, 증상, 산행 기록을 백업 파일 하나로 새 기기에 옮길 수 있습니다."
       ]
-    ]
+    ],
+    "modelsEyebrow": "예측 모델",
+    "modelsTitle": "기본 모델 하나와,\n비교해 볼 28가지.",
+    "modelsBody": "처음에는 위의 세 자료를 섞는 기본 모델 r2.1을 씁니다. 나머지는 같은 시점에 함께 계산해 비교하는 모델이고, 원하면 화면에 쓸 모델로 바꿀 수 있습니다. 받아온 자료로 강수 확률을 계산하는 일은 모두 기기 안에서 합니다.",
+    "modelFamilies": [
+      {
+        "tag": "r2.1–r3.5 · 15가지",
+        "title": "기압과 예보를 섞는 모델",
+        "body": "기본 모델에서 출발해 근거를 하나씩 더하거나 섞는 방법을 바꾼 모델입니다.",
+        "items": [
+          [
+            "r2.1 기본",
+            "기기의 기압 변화, 지역 강수 기록, 날씨 예보를 섞습니다."
+          ],
+          [
+            "r2.7 레이더",
+            "주변 비 구역과 다가오는 속도를 3·6시간 확률에 반영합니다."
+          ],
+          [
+            "r3.0 여러 모델",
+            "ECMWF·GFS·ICON과 지역 모델이 서로 얼마나 일치하는지 봅니다."
+          ],
+          [
+            "r3.1 학습 가중치",
+            "내 기기에 쌓인 예측 결과로 자료별 비중을 조정합니다."
+          ],
+          [
+            "r3.5 지상 일기도",
+            "주변 관측으로 그린 일기도에서 기압골과 전선의 위치를 봅니다."
+          ]
+        ]
+      },
+      {
+        "tag": "r4.0–r4.7 · 8가지 · 시험",
+        "title": "관측 기록으로 학습한 MOS",
+        "body": "예보 모델의 과거 예보와 실제 관측을 견주어, 예보가 자주 틀리는 버릇을 바로잡도록 학습한 통계 모델입니다. 전 세계 관측소 1,810곳의 기록을 썼습니다.",
+        "items": [
+          [
+            "r4.0 기본",
+            "여러 예보 모델의 예보와 가까운 공항의 지난 6시간 관측을 함께 봅니다."
+          ],
+          [
+            "r4.1–r4.5 보정",
+            "내 주변의 예측 결과가 쌓이면 확률이나 모델별 비중을 조정합니다."
+          ],
+          [
+            "r4.6 지형별 공항",
+            "지형에 맞는 거리 안의 공항 관측을 골라 씁니다."
+          ],
+          [
+            "r4.7 기기 기압",
+            "공항의 기압 변화에 내 기기의 기압 변화를 더합니다."
+          ]
+        ]
+      },
+      {
+        "tag": "r5.0–r5.5 · 6가지 · 시험",
+        "title": "기계학습 모델과 그 조합",
+        "body": "결정 트리와 작은 신경망으로 확률을 따로 계산하고, 그 결과를 다시 하나로 합칩니다.",
+        "items": [
+          [
+            "r5.4 HistGBDT",
+            "결정 트리 여러 개를 이어 확률을 계산합니다."
+          ],
+          [
+            "r5.5 MT-MonoResNet",
+            "신경망 하나로 3·6·12·24시간을 함께 예측합니다. 기간이 길어질수록 확률이 낮아지지 않게 만들었습니다."
+          ],
+          [
+            "r5.0 MetaStacker",
+            "MOS와 지역별 예보, 위의 두 모델을 합칩니다."
+          ],
+          [
+            "r5.1–r5.3 상황별 조합",
+            "공항에서 먼 곳, 기후와 지형, 섬과 해안에 맞춘 조합입니다."
+          ]
+        ]
+      }
+    ],
+    "sourcesTitle": "계산에 쓰는 예보 자료",
+    "sources": [
+      [
+        "Apple 날씨",
+        "기본 모델의 강수 예보. 쓸 수 없으면 Open-Meteo로 대신합니다."
+      ],
+      [
+        "ECMWF IFS · AIFS",
+        "유럽중기예보센터의 예보 모델. AIFS는 기계학습으로 만든 모델입니다."
+      ],
+      [
+        "GFS · ICON",
+        "미국과 독일 기상 당국의 전 지구 예보 모델입니다."
+      ],
+      [
+        "지역 모델",
+        "위치에 따라 한국, 일본, 프랑스, 캐나다, 호주, 영국 기상 당국의 모델 중 하나를 더합니다."
+      ]
+    ],
+    "modelsNote": "r4와 r5는 시험 모델이며, 설정에서 ‘MOS 시험 모델 비교’를 켜야 계산합니다. 자료가 부족한 곳에서는 값을 내지 못할 수 있습니다. 번호가 높다고 더 정확하다는 뜻은 아닙니다. Apple Intelligence는 날씨 브리핑의 문장을 쓸 뿐, 강수 확률을 계산하지 않습니다."
   },
   "screens": [
     {
