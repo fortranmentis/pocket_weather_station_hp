@@ -169,6 +169,17 @@
       ]
     ],
     "relayNote": "Requires the same iCloud account. On the iPad, turn on Reference station mode and SYNOP relay, and keep the app on screen.",
+    "watchEyebrow": "Apple Watch",
+    "watchTitle": "Apple Watch\nfills in the gaps.",
+    "watchBody": "Even side by side, two barometers read slightly differently. The app compares readings taken at the same time to find that difference. When your iPhone’s record has a gap, it fills it with Apple Watch readings corrected to match your iPhone, so the three-hour pressure trend holds together better.",
+    "watchLegend": [
+      "iPhone record",
+      "Apple Watch reading",
+      "Corrected and filled in"
+    ],
+    "watchFigure": "Apple Watch readings are corrected and used to fill a gap in the iPhone record",
+    "watchCaption": "Illustration only.",
+    "watchNote": "Requires an Apple Watch with a built-in barometer. watchOS decides when it can measure in the background, so some gaps may remain.",
     "ecosystemEyebrow": "WIDGETS AND DEVICES",
     "ecosystemTitle": "Weather at a glance.\nNo need to open the app.",
     "ecosystemBody": "On your Home Screen, Lock Screen, and wrist. Checking pressure and the weather takes just a glance.",
@@ -1165,6 +1176,17 @@
       ]
     ],
     "relayNote": "같은 iCloud 계정이 필요합니다. iPad에서 ‘기준 관측소 모드’와 ‘SYNOP 중계’를 켜고 앱을 화면에 띄워 두세요.",
+    "watchEyebrow": "Apple Watch",
+    "watchTitle": "빈 시간은\nApple Watch가 채웁니다.",
+    "watchBody": "같은 자리에서도 두 기기의 기압계는 조금 다른 값을 읽습니다. 앱은 함께 잰 기록을 비교해 그 차이를 구한 뒤, iPhone 기록이 빈 시간을 iPhone에 맞춰 보정한 Apple Watch 값으로 채웁니다. 덕분에 3시간 기압 추이가 더 잘 이어집니다.",
+    "watchLegend": [
+      "iPhone 기록",
+      "Apple Watch 측정값",
+      "보정해 채운 값"
+    ],
+    "watchFigure": "iPhone 기록이 비어 있는 동안 Apple Watch 측정값을 보정해 채우는 모습",
+    "watchCaption": "이해를 돕기 위한 그림입니다.",
+    "watchNote": "기압계가 내장된 Apple Watch가 필요합니다. 백그라운드에서 재는 시점은 watchOS가 정하므로, 빈 시간을 모두 채우지는 못할 수 있습니다.",
     "ecosystemEyebrow": "위젯과 기기 연동",
     "ecosystemTitle": "앱을 열지 않아도\n날씨는 눈앞에.",
     "ecosystemBody": "홈 화면에서, 잠금 화면에서, 손목 위에서도. 기압과 날씨를 확인하는 일이 한결 간편해집니다.",
